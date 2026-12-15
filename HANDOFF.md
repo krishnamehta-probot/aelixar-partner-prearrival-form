@@ -25,16 +25,24 @@ The data contract is unchanged. Every field `name`, form `action`, method, `enct
 | The phone header overlapped its own "Menu" button; the step list was hidden on phones. | A sticky step header on phones, with a tappable "All steps" list and the action bar fixed to the bottom. |
 | Off-brand: #0066cc, Segoe UI, a red border on the selected journey (reads as an error). | Aelixar logo colours only (navy #1362A6 for actions), the real logo mark, and a quiet Apple-style look (below). |
 
-**Visual system (revised 15 Dec 2026: "less AI, more like an Apple form").**
-- **Layout:** a white page with no boxed panels. Thin lines separate the sections.
-- **Fields:** 56 px tall, with the label inside the field. It sits in the middle while the field is empty and moves to the top once there is a value.
-- **Choices:** Yes/No answers and other choices are outlined tiles. The chosen one gets a navy outline. There are no filled pills, radio dots or icon tiles.
-- **Read-only facts** (destination, journey, chosen plan) sit in grey grouped rows.
-- **Documents** are one grouped list, with "Choose file" on the right of each row.
-- **Desktop summary:** a grey column beside the form shows the steps, the selection and help, much like an order summary.
-- **Buttons:** navy for the main action, grey for Back.
-- **Taken out:** gradients, glows, coloured badges, eyebrow capitals and decorative icons.
-- **Type:** the system face on Apple devices (SF Pro) and Inter everywhere else. Geist is no longer used.
+**Visual system: v3, "glass card on colour" (15 Dec 2026).** The latest version, chosen by the user after v2 felt too plain.
+- **Background:** a slow, living glow in the logo colours (navy, blue, light blue, cyan, aqua) with a fine grain.
+- **The form** sits in a white card. A tracker of rounded tabs above it shows the steps: done steps get an aqua tick, and the current one is white.
+- **Fields:** 58 px tall and lightly filled, with the label inside. It sits in the middle while the field is empty and floats up once there is a value. A gradient tick appears when a typed answer is complete and valid.
+- **Yes/No answers and statuses** use a sliding switch. The chosen side gets a white thumb that springs across.
+- **Choice and plan cards:** the chosen one gets a navy-to-aqua gradient border and a gradient tick.
+- **Selection chips** at the top of each step show destination, journey, plan and service. On phones they sit in one swipeable row.
+- **Documents:** a row each, with a format line and an Upload button. The icon turns into a tick once a file is added.
+- **Buttons:** a navy gradient for the main action, with an arrow that nudges on hover.
+- **Submit:** an animated tick and a short burst of confetti in the logo colours.
+- **Motion:** everything rests under `prefers-reduced-motion`.
+- **Type:** Plus Jakarta Sans (Google Fonts).
+
+**Earlier versions:**
+- **v1:** "AI-ish" cards and icon tiles.
+- **v2:** Apple-style white. Frozen in `v2/`.
+
+The field names and logic are the same in all three.
 
 Answers are kept in `sessionStorage` for the open tab only, so a refresh doesn't lose them. PAN, passport number, SIM number and files are never stored. The draft is cleared on submit, and "Start over" is in Help. Agencies fill this form for many applicants on one computer, so nothing is kept in `localStorage`.
 
@@ -73,7 +81,12 @@ Answers are kept in `sessionStorage` for the open tab only, so a refresh doesn't
   - It adds `float` to each text field, and keeps `is-empty` up to date as the value changes.
   - `fitLabels()` keeps a label at the top when it is too long to sit in the middle, and lets it wrap to two lines on narrow phones.
   - Values the server fills in show correctly, because `syncFloats()` runs on load.
-- **Bootstrap is no longer needed** on this page. The CSS is self-contained. It uses the system face on Apple devices and Inter from Google Fonts everywhere else. The Bootstrap JS drove the plan modal and the plan-length tabs. The modal is now a native `<dialog>`, and the tabs are plain buttons.
+- **Bootstrap is no longer needed** on this page. The CSS is self-contained and uses Plus Jakarta Sans from Google Fonts.
+- **v3 script additions:**
+  - `STEP_SHORT` holds the tracker's short step names.
+  - `body[data-at]` holds the current step, so CSS can hide the chips on the first and last screens.
+  - `burst()` runs the confetti on submit.
+  - `is-ok` on a field shows its tick. The Bootstrap JS drove the plan modal and the plan-length tabs. The modal is now a native `<dialog>`, and the tabs are plain buttons.
 - **Not in the prototype:** the non-Canada profile fields (first and last name, phone model, home address with PIN autocomplete). This partner only has Canada. The same field, grid and autocomplete components cover them.
 
 ---
