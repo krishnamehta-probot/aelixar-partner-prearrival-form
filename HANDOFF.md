@@ -4,6 +4,7 @@
 **Two different forms live here:**
 - **The partner pre-arrival form** (the live partner.aelixar.com form, redesigned): `v2/` (Apple style), `v3/`, `v4/` (blue, latest). The root `index.html` shows v4. Sections 1–6 below.
 - **The Aether Connect + BMO request form** (the client's V5 content), v5: `v5/blue/` and `v5/apple/`. Section 0 below.
+- **The client links (17 Dec 2026):** `sites/aether-lead-magnet/` (for aether-lead-magnet.vercel.app): `/` = the partner form (5 steps) with the Aether Connect | BMO logos in the top bar, `/v2/` = the V5 request (3 steps); each has an Apple-style version at `apple/`. In v5 the blue step tracker is now one 3-segment pill bar with every step named at every width.
 Every prototype runs locally and sends nothing. **Before/after images:** `preview/` (v2).
 
 ---

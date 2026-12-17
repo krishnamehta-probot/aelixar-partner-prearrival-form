@@ -1,0 +1,2084 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-arrival application – Aelixar partner portal</title>
+<meta name="description" content="Redesign prototype of the Aelixar partner pre-arrival application: one question group per step, real progress, inline errors and a phone-first layout.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="../assets/aelixar-logo_mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<!--
+  AELIXAR · PARTNER PRE-ARRIVAL APPLICATION · REDESIGN PROTOTYPE (UMM, 15 Dec 2026)
+  Every field name, form action, method, enctype and hidden input matches the live page
+  (partner.aelixar.com/{code}), so the markup can move into the Blade view as it is.
+  Dev notes: HANDOFF.md beside this file. Search "BLADE:" for the server-rendered values.
+-->
+<style>
+:root{
+  /* logo colours */
+  --navy:#1362A6; --blue:#237FC2; --lblue:#479DD6; --cyan:#21C0DE; --aqua:#5EE0E1; --slate:#7D989F; --mist:#A6BFC3;
+  /* neutrals: near-black ink and greys */
+  --ink:#1D1D1F; --ink-2:#424245; --ink-3:#6E6E73; --ink-4:#86868B;
+  --line:#D2D2D7; --hair:#E8E8ED; --fill:#F5F5F7; --fill-2:#E8E8ED; --bg:#FFFFFF;
+  /* roles */
+  --action:#1362A6; --action-hover:#0F548F; --action-press:#0C4676;
+  --glow:0 0 0 4px rgba(71,157,214,.32);
+  --error:#D70015; --error-line:#E30000; --error-bg:#FFF5F6;
+  --r:12px; --r-lg:18px;
+  --gutter:20px;
+  /* the system face on Apple devices (SF Pro), Inter everywhere else */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.25,.1,.25,1);
+}
+@media (min-width:768px){:root{--gutter:32px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;scroll-padding-bottom:112px}
+@media (min-width:768px){html{scroll-padding-bottom:24px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;letter-spacing:-.012em;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+[hidden]{display:none !important}
+.nb{white-space:nowrap}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:14px}
+.skip:focus{top:12px}
+
+/* ── prototype strip (remove in production) ───────────────────────── */
+.proto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:6px 16px;background:var(--fill);border-bottom:1px solid var(--hair);color:var(--ink-3);font-size:12px;line-height:1.4;letter-spacing:0}
+.proto b{color:var(--ink);font-weight:600}
+.proto label{display:inline-flex;align-items:center;gap:6px}
+.proto select{height:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px}
+
+/* ── top bar ──────────────────────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.84);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1088px;height:52px;margin:0 auto;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:27px;height:auto}
+.brand-txt{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:14px;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+.brand-txt b{font-weight:600}
+.brand-txt span{color:var(--ink-3);overflow:hidden;text-overflow:ellipsis}
+@media (max-width:639px){.brand-txt{flex-direction:column;align-items:flex-start;gap:2px}.brand-txt span{font-size:12px;max-width:100%}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-size:14px;color:var(--action)}
+.nav-link:hover{text-decoration:underline;text-underline-offset:3px}
+.nav-progress{height:2px;background:var(--hair)}
+.nav-progress i{display:block;height:100%;width:0;background:var(--action);transition:width .5s var(--ease)}
+
+/* ── page grid ────────────────────────────────────────────────────── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:1088px;margin:0 auto;padding:0 var(--gutter)}
+@media (min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 296px;column-gap:72px;align-items:start}}
+.content{min-width:0;width:100%;max-width:640px;margin:0 auto;padding:12px 0 0;display:flex;flex-direction:column}
+@media (min-width:1100px){.content{max-width:none;margin:0;padding-top:64px}}
+
+/* phone and tablet: step count + all steps */
+.mprog{max-width:calc(640px + 2 * var(--gutter));margin:0 auto;padding:16px var(--gutter) 0}
+@media (min-width:768px){.mprog{padding-top:28px}}
+@media (min-width:1100px){.mprog{display:none}}
+.mprog-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;font-size:14px;color:var(--ink-3)}
+.mprog-more{display:inline-flex;align-items:center;gap:2px;color:var(--action)}
+.mprog-more .i{width:16px;height:16px;stroke-width:2;transition:transform .2s var(--ease)}
+.mprog-toggle[aria-expanded="true"] .mprog-more .i{transform:rotate(180deg)}
+.mprog-list{margin-top:4px;padding:4px 18px;border-radius:var(--r);background:var(--fill)}
+
+/* summary column (desktop) */
+.side{display:none}
+@media (min-width:1100px){
+  .side{display:flex;flex-direction:column;gap:24px;position:sticky;top:78px;margin-top:64px;padding:26px 24px 24px;border-radius:var(--r-lg);background:var(--fill)}
+}
+.side-title{font-size:17px;font-weight:600;line-height:1.3}
+.side>.stepper{margin-top:-10px}
+.stepper{list-style:none;padding:0;margin:0;display:grid}
+.st-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;font-size:15px;line-height:1.3;color:var(--ink-4)}
+.st+.st .st-btn{border-top:1px solid var(--line)}
+.st-num{flex:none;width:18px;display:flex;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums}
+.st-num .i{width:16px;height:16px;stroke-width:2.2}
+.st-title{flex:1;min-width:0}
+.st-edit{font-size:14px;color:var(--action)}
+.st.is-done .st-btn{color:var(--ink)}
+.st.is-done .st-num{color:var(--action)}
+.st.is-current .st-btn{color:var(--ink);font-weight:600}
+.st-btn:not(:disabled):hover .st-title{text-decoration:underline;text-underline-offset:3px}
+.st-btn:disabled{cursor:default}
+.picked{padding-top:20px;border-top:1px solid var(--line)}
+.picked-head{font-size:15px;font-weight:600;margin-bottom:6px}
+.picked dl{display:grid}
+.picked-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:14px;line-height:1.4}
+.picked-row dt{color:var(--ink-3)}
+.picked-row dd{text-align:right}
+.side-help{display:grid;gap:2px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.43;color:var(--ink-3)}
+.side-help b{color:var(--ink);font-weight:600;font-size:15px}
+.side-help .link-btn{justify-self:start;min-height:36px}
+
+/* ── steps ────────────────────────────────────────────────────────── */
+.step{display:none}
+.step.is-active{display:block;animation:stepIn .4s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+@media (min-width:768px){.step-head{margin-bottom:44px}}
+.eyebrow{display:none;font-size:14px;color:var(--ink-3);letter-spacing:-.005em}
+@media (min-width:1100px){.eyebrow{display:block;margin-bottom:-2px}}
+.step-head h1{font-family:var(--display);font-size:32px;line-height:1.125;font-weight:600;letter-spacing:-.024em;outline:none;text-wrap:balance}
+@media (min-width:768px){.step-head h1{font-size:40px;line-height:1.1}}
+@media (max-width:359px){.step-head h1,.done h1{font-size:28px}}
+.lede{font-size:17px;line-height:1.47;color:var(--ink-3);max-width:54ch}
+@media (min-width:768px){.lede{font-size:19px;line-height:1.42}}
+
+.panel{display:block}
+.block+.block{margin-top:44px;padding-top:40px;border-top:1px solid var(--hair)}
+.block-head{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.block-head h2{font-family:var(--display);font-size:21px;line-height:1.24;font-weight:600;letter-spacing:-.018em}
+@media (min-width:768px){.block-head h2{font-size:24px;line-height:1.17}}
+.block-head p{font-size:14px;line-height:1.43;color:var(--ink-3)}
+.sub-head{display:flex;flex-direction:column;gap:2px;padding-top:14px}
+.sub-head h3{font-size:17px;font-weight:600}
+.sub-head p{font-size:14px;line-height:1.43;color:var(--ink-3)}
+.block-error{display:flex;gap:6px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.4;color:var(--error)}
+.block-error .i{width:16px;height:16px;margin-top:1px;stroke-width:2}
+
+/* ── fields ───────────────────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.span-2{grid-column:1/-1}}
+.grid>fieldset.field{margin:10px 0}
+.grid>fieldset.field:first-child{margin-top:0}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:0;border:0}
+fieldset.field{display:block}
+fieldset.field>legend{padding:0;margin-bottom:12px}
+.label{font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.opt{font-weight:400;color:var(--ink-3)}
+.control{display:block;width:100%;height:56px;margin:0;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background-color:#fff;font-size:17px;line-height:24px;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.control::placeholder{color:transparent}
+.control:focus::placeholder{color:var(--ink-4)}
+.control:hover{border-color:var(--ink-4)}
+.control:focus{outline:none;border-color:var(--action);box-shadow:var(--glow)}
+select.control{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px;cursor:pointer}
+select.control option{color:var(--ink)}
+input[type="date"].control{padding-right:12px}
+input[type="date"].control::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer}
+.control.mono{letter-spacing:.06em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.control.mono::placeholder{letter-spacing:.04em}
+
+/* label inside the field: it rests in the middle, then moves up once there is a value */
+.float{position:relative}
+.float>.label{position:absolute;z-index:1;top:9px;left:17px;right:17px;font-size:12px;line-height:16px;font-weight:400;color:var(--ink-3);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:top .18s var(--ease),font-size .18s var(--ease),line-height .18s var(--ease)}
+.float>.label .opt{color:inherit}
+.float .control{padding-top:25px;padding-bottom:7px}
+.float.is-empty:not(.is-long):not(.is-date):not(:focus-within)>.label,
+.float.measure-rest>.label{top:18px;font-size:17px;line-height:20px;letter-spacing:-.012em}
+.float.measure-raise>.label{top:9px;font-size:12px;line-height:16px;letter-spacing:0;white-space:nowrap}
+.float.measure-rest>.label,.float.measure-raise>.label{transition:none}
+.float:has(.control:-webkit-autofill)>.label{top:9px;font-size:12px;line-height:16px}
+.float.is-2line>.label{white-space:normal;overflow:visible;line-height:15px}
+.float.is-2line .control{height:74px;padding-top:41px}
+.float.is-empty select.control:not([data-cc]),.float.is-date.is-empty .control{color:var(--ink-4)}
+.float.is-empty:not(.is-long):not(:focus-within) select.control:not([data-cc]){color:transparent}
+.float.is-invalid>.label{color:var(--error)}
+.phone{display:flex;gap:8px}
+.float .phone select.control{flex:none;width:92px;padding:0 30px 0 14px;background-position:right 12px center;color:var(--ink)}
+.float.is-phone>.label{left:calc(92px + 8px + 17px)}
+.static{display:flex;align-items:center;height:56px;padding:0 16px;border-radius:var(--r);background:var(--fill);color:var(--ink-2)}
+.float.is-static .static{display:block;padding:25px 16px 7px;line-height:24px}
+.hint{font-size:12px;line-height:1.4;color:var(--ink-3);padding:0 2px}
+.error{display:flex;gap:5px;align-items:flex-start;padding:0 2px;font-size:12px;line-height:1.4;color:var(--error)}
+.error .i{width:14px;height:14px;margin-top:1px;stroke-width:2}
+.is-invalid .control{border-color:var(--error-line);background-color:var(--error-bg)}
+.is-invalid .control:focus{box-shadow:0 0 0 4px rgba(227,0,0,.12)}
+.is-invalid .seg span,.is-invalid .choice,.is-invalid .check input{border-color:var(--error-line)}
+
+/* yes / no and short answers: tiles, chosen = outlined */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg label{position:relative;display:block;min-width:0}
+.seg input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:17px;line-height:1.25;color:var(--ink);text-align:center;transition:border-color .15s,box-shadow .15s}
+.seg label:hover span{border-color:var(--ink-4)}
+.seg input:checked+span{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.seg input:focus-visible+span{outline:2px solid var(--action);outline-offset:2px}
+.seg--wrap{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.seg--wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* choice tiles */
+.choices{display:grid;gap:12px}
+@media (min-width:640px){.choices.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.choice{position:relative;display:flex;flex-direction:column;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.choice:hover{border-color:var(--ink-4)}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.choice-title{font-size:17px;font-weight:600;line-height:1.3}
+.choice-desc{font-size:14px;line-height:1.43;color:var(--ink-3)}
+.choice.is-checked{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.choice:has(input:focus-visible){outline:2px solid var(--action);outline-offset:2px}
+
+/* read-only facts: grey grouped rows */
+.info{margin:0;padding:0 18px;border-radius:var(--r);background:var(--fill)}
+.info-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:15px 0;font-size:17px;line-height:1.35}
+.info-row+.info-row{border-top:1px solid var(--line)}
+.info-row dt{flex:none;color:var(--ink-3)}
+.info-row dd{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;text-align:right}
+.info-row dd small{font-size:14px;line-height:1.4;color:var(--ink-3)}
+.info-val{display:inline-flex;align-items:center;gap:8px}
+.flag{width:22px;height:11px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+@media (max-width:479px){.info-row{flex-direction:column;gap:2px}.info-row dd{align-items:flex-start;text-align:left}}
+.subq+.subq{margin-top:32px}
+.subq-title{font-size:17px;font-weight:600;margin-bottom:12px}
+
+/* plans */
+.tabs{display:inline-flex;gap:2px;margin-bottom:16px;padding:2px;border-radius:10px;background:var(--fill-2)}
+.tab{height:36px;padding:0 16px;border:0;border-radius:8px;background:none;font-size:14px;color:var(--ink)}
+.tab[aria-selected="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:640px){.plans.multi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;transition:border-color .15s,box-shadow .15s}
+.plan:hover{border-color:var(--ink-4)}
+.plan>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.plan-main{display:flex;flex-direction:column;gap:6px;padding:22px 22px 4px;cursor:pointer;flex:1}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:14px}
+.plan-logo{display:flex;align-items:center;height:32px}
+.plan-logo img{max-height:32px;max-width:118px;width:auto;object-fit:contain}
+.plan-tag{font-size:12px;font-weight:600;line-height:1.3;color:var(--action);letter-spacing:0}
+.plan-price{display:flex;align-items:baseline;gap:6px}
+.plan-price strong{font-family:var(--display);font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.plan-price span{font-size:15px;color:var(--ink-3)}
+.plan-lead{font-family:var(--display);font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.02em}
+.plan-sub{font-size:17px;font-weight:600}
+.plan-desc{font-size:14px;line-height:1.43;color:var(--ink-3)}
+.plan-list{list-style:none;margin:12px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);display:grid;gap:6px;font-size:14px;line-height:1.43;color:var(--ink-2)}
+.plan-foot{padding:2px 22px 10px}
+.plan.is-checked{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action)}
+.plan:has(>input:focus-visible){outline:2px solid var(--action);outline-offset:2px}
+.checks{list-style:none;padding:0;display:grid;gap:0;font-size:15px;line-height:1.43;color:var(--ink-2)}
+.checks li{padding:10px 0;border-top:1px solid var(--hair)}
+.checks li:first-child{border-top:0;padding-top:0}
+.link-btn{display:inline-flex;align-items:center;gap:1px;min-height:44px;padding:0;border:0;background:none;color:var(--action);font-size:14px;line-height:1.3;text-decoration:none}
+.link-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.link-btn .i{width:13px;height:13px;stroke-width:2.2;margin-top:1px}
+.offer,.chosen{display:flex;align-items:center;gap:14px 16px;flex-wrap:wrap;padding:14px 18px;border-radius:var(--r);background:var(--fill)}
+.offer{margin-bottom:16px}
+.offer .link-btn,.chosen .link-btn{margin-left:auto}
+.offer .plan-logo,.chosen .plan-logo{height:40px;padding:4px 8px;border-radius:8px;background:#fff}
+.offer .plan-logo img,.chosen .plan-logo img{max-height:28px}
+.offer-txt,.chosen-txt{display:flex;flex-direction:column;flex:1 1 170px;min-width:0;line-height:1.35}
+.offer-txt span,.chosen-txt span{font-size:14px;color:var(--ink-3)}
+.offer-txt b,.chosen-txt b{font-weight:600}
+
+/* uploads: one grouped list, a row per document */
+.uploads{display:block;border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden}
+.field[data-upload]{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:2px;min-height:60px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;transition:background-color .15s}
+.uploads>.field[data-upload]{border:0;border-radius:0}
+.uploads>.field[data-upload]+.field[data-upload]::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--hair)}
+.field[data-upload]>.label{grid-column:1;grid-row:1;font-size:17px;font-weight:400;line-height:1.35}
+.field[data-upload]:hover,.field[data-upload]:has(.drop.is-over){background:var(--fill)}
+.field[data-upload]:has(input:focus-visible){outline:2px solid var(--action);outline-offset:-2px}
+.uploads>.field[data-upload]:has(input:focus-visible){border-radius:0}
+.drop{display:contents}
+.drop input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop-t{grid-column:2;grid-row:1;font-size:17px;color:var(--action);white-space:nowrap}
+.file{display:contents}
+.file-meta{grid-column:1;grid-row:2;display:flex;gap:6px;min-width:0;font-size:14px;line-height:1.4;color:var(--ink-3)}
+.file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-size{flex:none}
+.file-size::before{content:"·";margin-right:6px}
+.text-btn{grid-column:2;grid-row:1/span 2;position:relative;z-index:3;min-height:44px;padding:0;border:0;background:none;font-size:17px;color:var(--action)}
+.text-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.field[data-upload]>.error{grid-column:1/-1;grid-row:3;margin-top:4px}
+.meter{display:grid;gap:8px;margin-top:14px;font-size:12px;line-height:1.4;color:var(--ink-3)}
+.meter-row{display:flex;justify-content:space-between;gap:12px}
+.meter-row b{font-weight:400}
+.bar{height:4px;border-radius:2px;background:var(--hair);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--action);transition:width .35s var(--ease)}
+.meter.is-over{color:var(--error)}
+.meter.is-over .bar i{background:var(--error-line)}
+
+/* consent */
+.check{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:2px 0;cursor:pointer}
+.check input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:2px 0 0;border:1px solid var(--ink-4);border-radius:6px;background:#fff;cursor:pointer;transition:background-color .15s,border-color .15s}
+.check input:hover{border-color:var(--ink-3)}
+.check input:checked{border-color:var(--action);background:var(--action) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat}
+.check input:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.check span{font-size:17px;line-height:1.41;color:var(--ink)}
+.checks-stack{display:grid;gap:14px}
+
+/* notes */
+.note{display:block;padding:14px 16px;border-radius:var(--r);background:var(--fill);font-size:14px;line-height:1.43;color:var(--ink-2)}
+.note .i{display:none}
+
+/* review */
+.summary{display:grid;gap:32px}
+.sum-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.sum-head h3{font-size:17px;font-weight:600}
+.sum-edit{min-height:40px;padding:0;border:0;background:none;color:var(--action);font-size:15px}
+.sum-edit:hover{text-decoration:underline;text-underline-offset:3px}
+.sum-list{display:grid}
+.sum-row{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--hair)}
+@media (min-width:640px){.sum-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}}
+.sum-row dt{font-size:15px;line-height:1.4;color:var(--ink-3)}
+.sum-row dd{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.sum-row dd.empty{color:var(--ink-4)}
+details.sum-details{border:0}
+details.sum-details>summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;font-size:17px;font-weight:600;list-style:none}
+details.sum-details>summary::-webkit-details-marker{display:none}
+details.sum-details>summary .i{margin-left:auto;width:18px;height:18px;color:var(--ink-3);transition:transform .2s var(--ease)}
+details.sum-details[open]>summary .i{transform:rotate(180deg)}
+details.sum-details .summary{padding:8px 0 24px}
+
+/* ── actions ──────────────────────────────────────────────────────── */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--hair)}
+@media (max-width:767px){
+  .actions{position:sticky;bottom:0;z-index:15;margin:40px calc(var(--gutter) * -1) 0;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px)}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border:0;border-radius:var(--r);font-size:17px;font-weight:500;letter-spacing:-.016em;white-space:nowrap;transition:background-color .15s,transform .1s}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--action);color:#fff}
+.btn-primary:hover{background:var(--action-hover)}
+.btn-primary:active{background:var(--action-press)}
+.btn-primary[aria-busy="true"]{opacity:.7;cursor:progress}
+.btn-ghost{background:var(--fill-2);color:var(--ink)}
+.btn-ghost:hover{background:#DEDEE3}
+#btn-next{margin-left:auto;min-width:200px}
+.status{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.4;color:var(--error)}
+.status:empty{display:none}
+.status .i{width:16px;height:16px;stroke-width:2}
+.status.is-info{color:var(--ink-3)}
+@media (max-width:639px){
+  .status{order:-1;flex-basis:100%}
+  #btn-next{flex:1;min-width:0}
+}
+
+/* footer */
+.foot{max-width:1088px;margin:72px auto 0;padding:0 var(--gutter) 32px;font-size:12px;line-height:1.5;color:var(--ink-3);letter-spacing:0}
+@media (max-width:1099px){.foot{max-width:calc(640px + 2 * var(--gutter))}}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;width:100%;padding-top:20px;border-top:1px solid var(--hair)}
+.foot-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.lang select{height:32px;padding:0 22px 0 0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center/12px;-webkit-appearance:none;appearance:none;font-size:12px;color:var(--ink-2);cursor:pointer}
+
+/* done */
+[data-step="done"]{padding-top:24px}
+@media (min-width:768px){[data-step="done"]{padding-top:40px}}
+.done{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:560px}
+.done h1{font-family:var(--display);font-size:32px;line-height:1.125;font-weight:600;letter-spacing:-.024em;outline:none;text-wrap:balance}
+@media (min-width:768px){.done h1{font-size:40px;line-height:1.1}}
+.done .btn{margin-top:8px}
+
+/* address suggestions */
+.ac{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.ac-list button{display:flex;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:none;text-align:left;font-size:15px;line-height:1.35}
+.ac-list button:hover,.ac-list button:focus-visible{background:var(--fill);outline:none}
+
+/* dialogs */
+dialog{width:calc(100% - 40px);max-width:560px;padding:0;border:0;border-radius:var(--r-lg);background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.22)}
+dialog::backdrop{background:rgba(0,0,0,.36)}
+dialog[open]{animation:dlgIn .3s var(--ease) both}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@media (max-width:639px){dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:90dvh}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 24px 10px 28px}
+.sheet-head h2{font-family:var(--display);font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.02em}
+.sheet-head p{margin-top:4px;font-size:15px;line-height:1.4;color:var(--ink-3)}
+.sheet-body{display:grid;gap:18px;padding:12px 28px 24px;overflow:auto;max-height:60dvh;font-size:15px;line-height:1.47}
+.sheet-body h3{font-size:15px;font-weight:600}
+.fine{font-size:12px;line-height:1.5;color:var(--ink-3)}
+.sheet-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 28px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
+@media (max-width:639px){.sheet-foot .btn{flex:1}}
+.icon-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:50%;background:radial-gradient(circle,var(--fill-2) 0 15px,transparent 16px);color:var(--ink-3)}
+.icon-btn:hover{color:var(--ink)}
+.icon-btn .i{width:14px;height:14px;stroke-width:2.4}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+
+/* ── Aether Connect | BMO logos in the top bar (client, 17 Dec 2026) ── */
+.cobrand{display:flex;align-items:center;gap:11px;flex:none;margin-left:auto;margin-right:18px}
+.cobrand img{display:block;width:auto;flex:none}
+.cobrand .logo-ac{height:26px}
+.cobrand .logo-bmo{height:21px}
+.cobrand-sep{flex:none;width:1px;height:20px;background:var(--line)}
+.cobrand-m{display:none}
+@media (max-width:639px){
+  .nav .cobrand{display:none}
+  .cobrand-m{display:block;border-bottom:1px solid var(--hair)}
+  .cobrand-m .cobrand{max-width:1088px;margin:0 auto;padding:10px var(--gutter)}
+}
+.proto-opts{display:inline-flex;align-items:center;gap:4px}
+.proto-opts a{padding:2px 10px;border-radius:99px;color:var(--action);text-decoration:none}
+.proto-opts a:hover{background:#fff}
+.proto-opts a[aria-current]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+
+<!-- PROTOTYPE ONLY: remove this strip in production -->
+<div class="proto" role="note">
+  <span><b>Design prototype</b> · nothing is sent</span>
+  <span class="proto-opts">Option: <a href="../">1 · Blue</a><a href="./" aria-current="page">2 · Apple style</a></span>
+  <label>Journeys
+    <select id="proto-journeys" aria-label="Prototype: journeys shown">
+      <option value="partner">This partner link (Banking only)</option>
+      <option value="all">All journeys (demo)</option>
+    </select>
+  </label>
+</div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 8 7 9.5 4.1-1.5 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9.5 12 5 2 9.5 12 14z"/><path d="M6 11.6V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.4"/><path d="M22 9.5V15"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 17V10"/><path d="M9.7 17V10"/><path d="M14.3 17V10"/><path d="M19 17V10"/><path d="M12 3.5 3 8h18z"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M8 3h6.5L19 7.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 11v9h15v-9"/><path d="M3 8.5 5 4h14l2 4.5"/><path d="M3 8.5h18"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+  <symbol id="i-flag-ca" viewBox="0 0 9600 4800"><path fill="#D52B1E" stroke="none" d="M0 0h2400l99 99h4602l99-99h2400v4800h-2400l-99-99h-4602l-99 99H0z"/><path fill="#fff" stroke="none" d="M2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <img src="../assets/aelixar-logo_mark.svg" alt="Aelixar" width="27" height="23">
+      <!-- BLADE: partner name -->
+      <p class="brand-txt"><b>Pre-arrival application</b><span>via Aether Connect Digital</span></p>
+    </div>
+    <div class="cobrand" role="group" aria-label="Aether Connect and BMO"><img class="logo-ac" src="../assets/aether-connect-logo.svg" alt="Aether Connect" width="83" height="32"><span class="cobrand-sep" aria-hidden="true"></span><img class="logo-bmo" src="../assets/bmo-logo.svg" alt="BMO" width="73" height="26"></div>
+    <button type="button" class="nav-link" data-open-help>Help</button>
+  </div>
+  <div class="nav-progress" aria-hidden="true"><i data-pct-bar></i></div>
+</header>
+<div class="cobrand-m"><div class="cobrand" role="group" aria-label="Aether Connect and BMO"><img class="logo-ac" src="../assets/aether-connect-logo.svg" alt="Aether Connect" width="83" height="32"><span class="cobrand-sep" aria-hidden="true"></span><img class="logo-bmo" src="../assets/bmo-logo.svg" alt="BMO" width="73" height="26"></div></div>
+
+<!-- phone and tablet: the step count, and every step on tap -->
+<div class="mprog">
+  <button type="button" class="mprog-toggle" aria-expanded="false" aria-controls="mprog-list" data-mprog-toggle>
+    <span data-mprog-count>Step 1 of 5</span>
+    <span class="mprog-more">All steps <svg class="i"><use href="#i-down"/></svg></span>
+  </button>
+  <div class="mprog-list" id="mprog-list" hidden><ol class="stepper" data-stepper aria-label="Steps"></ol></div>
+</div>
+
+<div class="layout">
+    <main class="content" id="main">
+      <p class="sr-only" aria-live="polite" data-announce></p>
+
+      <!-- ═════════════ STEP · CHOOSE YOUR SERVICES (no form: sets hidden inputs) ═════════════ -->
+      <section class="step" data-step="service" aria-labelledby="h-service">
+        <header class="step-head">
+          <p class="eyebrow" data-eyebrow></p>
+          <h1 id="h-service" tabindex="-1">Start your <span class="nb">pre-arrival</span> application</h1>
+          <p class="lede">Select an approved plan, then complete the profile and delivery sections.</p>
+        </header>
+        <div class="panel">
+          <div class="block" id="blk-where"></div>
+          <div class="block" id="blk-plans" hidden>
+            <div class="block-head"><h2 id="h-plans">Our Plans</h2><p>Showing plans for Canada.</p></div>
+            <div class="tabs" id="dur-tabs" role="tablist" aria-label="Plan length" hidden></div>
+            <div class="plans" id="plan-list" role="radiogroup" aria-labelledby="h-plans"></div>
+            <p class="block-error" id="err-plan" hidden><svg class="i"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+          <div class="block" id="blk-bank" hidden>
+            <div class="block-head"><h2 id="h-bank">Select BMO Banking Service</h2></div>
+            <div id="bank-offer"></div>
+            <div class="choices cols-2" role="radiogroup" aria-labelledby="h-bank">
+              <label class="choice">
+                <input type="radio" name="bmo_service_radio" value="student_gic">
+                <span class="choice-body"><span class="choice-title">Start Student GIC</span><span class="choice-desc">For international students who need a GIC as part of their Canadian study-permit preparation.</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="bmo_service_radio" value="chequing_account">
+                <span class="choice-body"><span class="choice-title">Open Chequing Account</span><span class="choice-desc">For eligible students, foreign workers and permanent residents preparing their Canadian everyday banking.</span></span>
+              </label>
+            </div>
+            <p class="block-error" id="err-service" hidden><svg class="i"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════ FORM A · BANKING (Student GIC / Chequing) → POST /leads/profile ═════════════ -->
+      <form id="form-banking" class="js-banking-application-form" method="POST" action="https://partner.aelixar.com/08YNVEKGR3/leads/profile" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_token" value=""><!-- BLADE: @csrf -->
+        <input type="hidden" name="submission_key" value=""><!-- BLADE: $submissionKey -->
+        <input type="hidden" name="lead_id" value="">
+        <input type="hidden" name="selected_partner_country" data-h="country">
+        <input type="hidden" name="selected_journey" data-h="journey">
+        <input type="hidden" name="banking_form_type" data-h="service">
+        <input type="hidden" name="country_id" value="1"><!-- BLADE: partner country id -->
+        <!-- Telecom + Banking only: the telecom plan travels with the banking request -->
+        <input type="hidden" name="selected_plan_name" data-h="planName" data-combined disabled>
+        <input type="hidden" name="selected_plan_duration" data-h="planDuration" data-combined disabled>
+        <input type="hidden" name="selected_plan_price" data-h="planPrice" data-combined disabled>
+        <input type="hidden" name="selected_plan_payment_text" data-h="planPayment" data-combined disabled>
+        <input type="hidden" name="selected_plan_payload" data-h="planPayload" data-combined disabled>
+
+        <!-- STEP · PERSONAL INFORMATION (banking) -->
+        <section class="step" data-step="about-bank" aria-labelledby="h-about-bank">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-about-bank" tabindex="-1">Personal information</h1>
+            <p class="lede">Use your name exactly as it appears on your passport.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="grid">
+                <div class="field">
+                  <label class="label" for="b-first">First name as shown on passport</label>
+                  <input class="control" id="b-first" name="first_name" type="text" autocomplete="given-name" required data-msg="Enter your first name as shown on your passport">
+                </div>
+                <div class="field">
+                  <label class="label" for="b-last">Last name as shown on passport</label>
+                  <input class="control" id="b-last" name="last_name" type="text" autocomplete="family-name" required data-msg="Enter your last name as shown on your passport">
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="b-email">Email address</label>
+                  <input class="control" id="b-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required data-msg="Enter your email address">
+                </div>
+                <div class="field">
+                  <label class="label" for="b-country">Country of residence</label>
+                  <select class="control" id="b-country" name="current_country" required data-msg="Select your country of residence" data-cc-for="b-phone">
+                    <option value="">Select country of residence</option>
+                    <option value="India">India</option>
+                    <option value="Nepal">Nepal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="b-phone-local">Phone number</label>
+                  <div class="phone">
+                    <select class="control" id="b-phone-cc" aria-label="Country code" data-cc="b-phone">
+                      <option value="+91">+91</option><option value="+977">+977</option><option value="+1">+1</option>
+                    </select>
+                    <input class="control" id="b-phone-local" type="tel" inputmode="tel" autocomplete="tel-national" required data-msg="Enter your phone number" data-phone-local="b-phone">
+                  </div>
+                  <input type="hidden" name="phone_number" id="b-phone">
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Are you 14 years of age or older?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="is_14_or_older" value="Yes"><span>Yes</span></label><label><input type="radio" name="is_14_or_older" value="No"><span>No</span></label></div>
+                </fieldset>
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Are you applying for yourself?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="applying_for_self" value="Yes"><span>Yes</span></label><label><input type="radio" name="applying_for_self" value="No"><span>No</span></label></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP · YOUR PLANS IN CANADA (Student GIC) -->
+        <section class="step" data-step="move-gic" aria-labelledby="h-move-gic">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-move-gic" tabindex="-1">Your plans in Canada</h1>
+            <p class="lede">When you arrive, and where you will study.</p>
+          </header>
+          <div class="panel">
+            <div class="grid">
+              <div class="field">
+                <label class="label" for="g-arrival">Expected arrival date in Canada</label>
+                <input class="control" id="g-arrival" name="expected_arrival" type="date" required data-min-today data-msg="Choose your expected arrival date in Canada">
+              </div>
+              <div class="field">
+                <label class="label" for="g-school">Canadian school or institution</label>
+                <input class="control" id="g-school" name="canadian_institution" type="text" autocomplete="organization" required data-msg="Enter your Canadian school or institution">
+              </div>
+              <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                <legend class="label">Do you have a Canadian admission letter?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="has_admission_letter" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_admission_letter" value="No"><span>No</span></label></div>
+              </fieldset>
+              <div class="field">
+                <label class="label" for="g-prov">Province or territory where you plan to study</label>
+                <select class="control" id="g-prov" name="province_territory" required data-msg="Select the province or territory where you plan to study" data-provinces></select>
+              </div>
+              <div class="field">
+                <label class="label" for="g-city">City in Canada <span class="opt">(optional)</span></label>
+                <input class="control" id="g-city" name="city_in_canada" type="text" autocomplete="address-level2">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP · YOUR PLANS IN CANADA (Chequing) -->
+        <section class="step" data-step="move-cheq" aria-labelledby="h-move-cheq">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-move-cheq" tabindex="-1">Your plans in Canada</h1>
+            <p class="lede">Your status, your arrival and where you will live.</p>
+          </header>
+          <div class="panel">
+            <div class="grid">
+              <fieldset class="field span-2" data-required data-msg="Choose your current or planned Canadian status">
+                <legend class="label">Current or planned Canadian status</legend>
+                <div class="seg seg--wrap"><label><input type="radio" name="immigration_status" value="Student"><span>Student</span></label><label><input type="radio" name="immigration_status" value="Work Permit"><span>Work Permit</span></label><label><input type="radio" name="immigration_status" value="Permanent Resident"><span>Permanent Resident</span></label></div>
+              </fieldset>
+              <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                <legend class="label">Are you already in Canada?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="already_in_canada" value="Yes"><span>Yes</span></label><label><input type="radio" name="already_in_canada" value="No"><span>No</span></label></div>
+              </fieldset>
+              <div class="field" data-show-if="already_in_canada=No">
+                <label class="label" for="c-arrival">Expected arrival date in Canada <span class="opt">(optional)</span></label>
+                <input class="control" id="c-arrival" name="expected_arrival" type="date" data-min-today>
+              </div>
+              <div class="field" data-show-if="already_in_canada=Yes">
+                <label class="label" for="c-landed">Arrival date in Canada <span class="opt">(optional)</span></label>
+                <input class="control" id="c-landed" name="landed_arrival_date" type="date" data-max-today>
+              </div>
+              <div class="field">
+                <label class="label" for="c-prov">Province or territory where you plan to live</label>
+                <select class="control" id="c-prov" name="province_territory" required data-msg="Select the province or territory where you plan to live" data-provinces></select>
+              </div>
+              <div class="field">
+                <label class="label" for="c-city">City in Canada <span class="opt">(optional)</span></label>
+                <input class="control" id="c-city" name="city_in_canada" type="text" autocomplete="address-level2">
+              </div>
+              <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                <legend class="label">Do you have your Canadian visa or immigration document?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="has_visa_document" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_visa_document" value="No"><span>No</span></label></div>
+              </fieldset>
+              <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                <legend class="label">Can you remit at least CAD 500 from a bank account in your eligible country?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="can_remit_500" value="Yes"><span>Yes</span></label><label><input type="radio" name="can_remit_500" value="No"><span>No</span></label></div>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP · DOCUMENTS & KYC (banking) -->
+        <section class="step" data-step="docs-bank" aria-labelledby="h-docs-bank">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-docs-bank" tabindex="-1">Documents &amp; KYC</h1>
+            <p class="lede">Your passport and PAN details, and copies of your documents.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Do you have a valid passport?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="has_valid_passport" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_valid_passport" value="No"><span>No</span></label></div>
+                </fieldset>
+                <div class="field">
+                  <label class="label" for="d-pan">PAN number</label>
+                  <input class="control mono" id="d-pan" name="pan_number" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE1234F" required data-msg="Enter your PAN number" data-pattern="^[A-Z]{5}[0-9]{4}[A-Z]$" data-pattern-msg="Enter a 10-character PAN, like ABCDE1234F" data-upper data-no-draft aria-describedby="d-pan-hint">
+                  <p class="hint" id="d-pan-hint">10 characters: 5 letters, 4 numbers, 1 letter.</p>
+                </div>
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Have you previously held a BMO account or banking product?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="existing_bmo_relationship" value="Yes"><span>Yes</span></label><label><input type="radio" name="existing_bmo_relationship" value="No"><span>No</span></label></div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>Upload Documents</h2><p>Upload PDF, JPG, JPEG, or PNG files. Max per file: 2MB. Max total per submit: 5.2MB.</p></div>
+              <div class="uploads">
+                <div class="field" data-upload>
+                  <label class="label" for="u-pp-front">Passport front page <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-pp-front" type="file" name="passport_picture_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+                <div class="field" data-upload>
+                  <label class="label" for="u-pp-back">Passport back page <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-pp-back" type="file" name="passport_address_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+                <div class="field" data-upload>
+                  <label class="label" for="u-pan">PAN card <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-pan" type="file" name="pan_card_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+                <div class="field" data-upload>
+                  <label class="label" for="u-visa-b">Visa <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-visa-b" type="file" name="visa_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+              </div>
+              <div class="meter" data-meter="form-banking">
+                <div class="meter-row"><span>Files added</span><b data-meter-text>0 KB of 5.2 MB</b></div>
+                <div class="bar"><i data-meter-bar></i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP · REVIEW & SUBMIT (banking) -->
+        <section class="step" data-step="review-bank" aria-labelledby="h-review-bank">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-review-bank" tabindex="-1">Review &amp; submit</h1>
+            <p class="lede">Check your answers, then send your request.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="block-head"><h2 data-review-title>Student GIC application support</h2></div>
+              <div class="summary" id="bank-summary"></div>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>Processing details</h2></div>
+              <div class="grid">
+                <div class="field span-2">
+                  <label class="label" for="r-branch">Branch Name / Processing Location</label>
+                  <input class="control" id="r-branch" name="branch_name" type="text" required data-msg="Enter the branch name or processing location" aria-describedby="r-branch-hint">
+                  <p class="hint" id="r-branch-hint">Service Coverage: Pan India (Available across all India locations)</p>
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="r-ref">Partner or referral code <span class="opt">(optional)</span></label>
+                  <input class="control" id="r-ref" name="partner_referral_code" type="text" autocomplete="off">
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>Consent</h2></div>
+              <div class="field">
+                <label class="check"><input type="checkbox" name="consent" value="Confirmed" required data-msg="Tick the box to confirm before you submit"><span>I agree and confirm</span></label>
+              </div>
+            </div>
+            <!-- BLADE: Cloudflare Turnstile widget goes here (see HANDOFF.md). The old static
+                 "Success! Security Verification Passed" banner is removed: no check ran. -->
+          </div>
+        </section>
+      </form>
+
+      <!-- ═════════════ FORM B · PROFILE (telecom) → POST /leads/profile ═════════════ -->
+      <form id="form-profile" class="step-form" method="POST" action="https://partner.aelixar.com/08YNVEKGR3/leads/profile" novalidate>
+        <input type="hidden" name="_token" value=""><!-- BLADE: @csrf -->
+        <input type="hidden" name="submission_key" value="">
+        <input type="hidden" name="lead_id" value="">
+        <input type="hidden" name="selected_partner_country" data-h="country">
+        <input type="hidden" name="selected_journey" data-h="journey">
+        <input type="hidden" name="banking_form_type" value="">
+        <input type="hidden" name="selected_plan_name" data-h="planName">
+        <input type="hidden" name="selected_plan_duration" data-h="planDuration">
+        <input type="hidden" name="selected_plan_price" data-h="planPrice">
+        <input type="hidden" name="selected_plan_payment_text" data-h="planPayment">
+        <input type="hidden" name="selected_plan_payload" data-h="planPayload">
+        <input type="hidden" name="destination" value="Canada">
+
+        <section class="step" data-step="about-kyc" aria-labelledby="h-about-kyc">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-about-kyc" tabindex="-1">Personal information</h1>
+            <p class="lede">Use your details exactly as they appear on your passport.</p>
+          </header>
+          <div class="panel">
+            <div class="grid">
+              <div class="field span-2">
+                <label class="label" for="k-name">Full name</label>
+                <input class="control" id="k-name" name="full_name" type="text" autocomplete="name" required data-msg="Enter your full name">
+              </div>
+              <div class="field">
+                <label class="label" for="k-dob">Date of birth</label>
+                <input class="control" id="k-dob" name="date_of_birth" type="date" autocomplete="bday" required data-max-today data-msg="Enter your date of birth">
+              </div>
+              <div class="field">
+                <label class="label" for="k-nat">Nationality</label>
+                <select class="control" id="k-nat" name="nationality" required data-msg="Select your nationality"><option value="">Select nationality</option><option value="India">India</option><option value="Nepal">Nepal</option></select>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="k-email">Email address</label>
+                <input class="control" id="k-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required data-msg="Enter your email address">
+              </div>
+              <div class="field">
+                <label class="label" for="k-country">Current country</label>
+                <select class="control" id="k-country" name="current_country" required data-msg="Select your current country" data-cc-for="k-phone"><option value="">Select current country</option><option value="India">India</option><option value="Nepal">Nepal</option></select>
+              </div>
+              <div class="field">
+                <label class="label" for="k-phone-local">Mobile number</label>
+                <div class="phone">
+                  <select class="control" id="k-phone-cc" aria-label="Country code" data-cc="k-phone"><option value="+91">+91</option><option value="+977">+977</option><option value="+1">+1</option></select>
+                  <input class="control" id="k-phone-local" type="tel" inputmode="tel" autocomplete="tel-national" required data-msg="Enter your mobile number" data-phone-local="k-phone">
+                </div>
+                <input type="hidden" name="phone_number" id="k-phone">
+              </div>
+              <div class="field">
+                <label class="label" for="k-passport">Passport number</label>
+                <input class="control mono" id="k-passport" name="passport_number" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required data-msg="Enter your passport number" data-upper data-no-draft>
+              </div>
+              <div class="field">
+                <label class="label" for="k-arrival">Expected arrival</label>
+                <input class="control" id="k-arrival" name="expected_arrival" type="date" required data-min-today data-msg="Choose your expected arrival date">
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <!-- STEP · MOBILE PLAN SETUP. Its controls join form-profile (Telecom only) or form-banking
+           (Telecom + Banking) through the form="" attribute, set by applyFlow(). -->
+      <section class="step" data-step="sim-setup" aria-labelledby="h-sim-setup">
+        <header class="step-head">
+          <p class="eyebrow" data-eyebrow></p>
+          <h1 id="h-sim-setup" tabindex="-1">Mobile plan setup</h1>
+          <p class="lede">How your SIM is set up for Canada.</p>
+        </header>
+        <div class="panel">
+          <div class="block">
+            <div class="chosen" data-chosen-plan></div>
+            <input type="hidden" name="telecom_carrier_plan" id="s-carrier" data-h="carrier">
+          </div>
+          <div class="block">
+            <div class="grid">
+              <fieldset class="field span-2" data-required data-msg="Choose a SIM type">
+                <legend class="label">SIM type</legend>
+                <div class="choices cols-2">
+                  <label class="choice"><input type="radio" name="sim_type" value="Physical SIM"><span class="choice-body"><span class="choice-title">Physical SIM</span><span class="choice-desc">A SIM card for your phone</span></span></label>
+                  <label class="choice"><input type="radio" name="sim_type" value="eSIM"><span class="choice-body"><span class="choice-title">eSIM</span><span class="choice-desc">A digital SIM, on a phone that supports it</span></span></label>
+                </div>
+              </fieldset>
+              <div class="field span-2" data-show-if="sim_type=eSIM">
+                <label class="label" for="s-eid">EID/IMEI <span class="opt">(optional)</span></label>
+                <input class="control mono" id="s-eid" name="eid_imei" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="s-eid-hint">
+                <p class="hint" id="s-eid-hint">On most phones: Settings, then About.</p>
+              </div>
+              <fieldset class="field span-2" data-required data-msg="Choose when to activate">
+                <legend class="label">Preferred activation</legend>
+                <div class="seg"><label><input type="radio" name="preferred_activation" value="On arrival"><span>On arrival</span></label><label><input type="radio" name="preferred_activation" value="Pre-arrival setup"><span>Pre-arrival setup</span></label></div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════════ FORM C · DELIVERY & IDs (telecom) → POST /leads/finalize ═════════════ -->
+      <form id="form-finalize" class="step-form" method="POST" action="https://partner.aelixar.com/08YNVEKGR3/leads/finalize" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_token" value=""><!-- BLADE: @csrf -->
+        <input type="hidden" name="lead_id" value="" data-lead-id>
+
+        <section class="step" data-step="arrival-sim" aria-labelledby="h-arrival-sim">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-arrival-sim" tabindex="-1">Arrival &amp; SIM delivery</h1>
+            <p class="lede">When you land, where you will stay, and how your SIM reaches you.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="block-head"><h2>Arrival</h2></div>
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Is your arrival date confirmed?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="arrival_confirmed" value="1"><span>Yes</span></label><label><input type="radio" name="arrival_confirmed" value="0"><span>No</span></label></div>
+                </fieldset>
+                <div class="field" data-show-if="arrival_confirmed=1">
+                  <label class="label" for="a-date">When are you arriving in Canada?</label>
+                  <input class="control" id="a-date" name="arrival_date" type="date" required data-min-today data-msg="Choose your arrival date">
+                </div>
+                <div class="field" data-show-if="arrival_confirmed=0">
+                  <label class="label" for="a-tent">Tentative travel date</label>
+                  <input class="control" id="a-tent" name="tentative_travel_date" type="date" required data-min-today data-msg="Choose a tentative travel date">
+                </div>
+                <div class="field span-2" data-upload>
+                  <label class="label" for="u-ticket">Upload your ticket to Canada <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-ticket" type="file" name="plane_ticket_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>Address in Canada</h2><p>Start typing and pick your address to fill the rest.</p></div>
+              <div class="grid">
+                <div class="field span-2">
+                  <label class="label" for="a-street">Street number &amp; name</label>
+                  <div class="ac">
+                    <input class="control" id="a-street" name="destination_street_number_name" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="a-street-list" required data-msg="Enter your street number and name">
+                    <ul class="ac-list" id="a-street-list" role="listbox" aria-label="Address suggestions" hidden></ul>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="a-unit">Unit number <span class="opt">(optional)</span></label>
+                  <input class="control" id="a-unit" name="destination_unit_number" type="text" autocomplete="address-line2">
+                </div>
+                <div class="field">
+                  <label class="label" for="a-city">City</label>
+                  <input class="control" id="a-city" name="destination_city" type="text" autocomplete="address-level2" required data-msg="Enter the city">
+                </div>
+                <div class="field">
+                  <label class="label" for="a-prov">Province</label>
+                  <input class="control" id="a-prov" name="destination_province" type="text" autocomplete="address-level1" required data-msg="Enter the province">
+                </div>
+                <div class="field">
+                  <label class="label" for="a-postal">Postal code</label>
+                  <input class="control mono" id="a-postal" name="destination_postal_code" type="text" autocomplete="postal-code" autocapitalize="characters" maxlength="7" required data-upper data-msg="Enter the postal code" data-pattern="^[A-Z][0-9][A-Z] ?[0-9][A-Z][0-9]$" data-pattern-msg="Enter a Canadian postal code, like M5V 3L9">
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>SIM Card Options</h2></div>
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Do you already have a Canada SIM card?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="has_existing_destination_sim" value="1"><span>Yes</span></label><label><input type="radio" name="has_existing_destination_sim" value="0"><span>No</span></label></div>
+                </fieldset>
+                <div class="field span-2" data-show-if="has_existing_destination_sim=1">
+                  <label class="label" for="a-simno">Existing SIM number</label>
+                  <input class="control mono" id="a-simno" name="existing_sim_number" type="text" inputmode="numeric" autocomplete="off" required data-no-draft data-msg="Enter your SIM number">
+                </div>
+                <div class="grid span-2" data-show-if="has_existing_destination_sim=0">
+                  <fieldset class="field span-2" data-required data-msg="Choose how you want your SIM">
+                    <legend class="label">SIM Options</legend>
+                    <div class="choices cols-3">
+                      <label class="choice choice--stack"><input type="radio" name="sim_option" value="Physical SIM (Available with Agency)" checked><span class="choice-body"><span class="choice-title">Physical SIM</span><span class="choice-desc">Available with Agency</span></span></label>
+                      <label class="choice choice--stack"><input type="radio" name="sim_option" value="Physical SIM"><span class="choice-body"><span class="choice-title">Physical SIM</span><span class="choice-desc">Home Delivery</span></span></label>
+                      <label class="choice choice--stack"><input type="radio" name="sim_option" value="eSIM"><span class="choice-body"><span class="choice-title">eSIM</span><span class="choice-desc">On a phone that supports eSIM</span></span></label>
+                    </div>
+                  </fieldset>
+                  <!-- derived from sim_option; the old second question "SIM dispatch to" asked the same thing -->
+                  <input type="hidden" name="sim_dispatch_mode" id="a-dispatch-mode" value="agency">
+                  <div class="field span-2" data-show-if="sim_option=eSIM">
+                    <label class="label" for="a-eid">EID/IMEI <span class="opt">(optional)</span></label>
+                    <input class="control mono" id="a-eid" name="eid_imei" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+                    <p class="hint">On most phones: Settings, then About.</p>
+                  </div>
+                  <div class="grid span-2" data-show-if="sim_option=Physical SIM">
+                    <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                      <legend class="label">Same address as home in your country?</legend>
+                      <div class="seg seg--fill"><label><input type="radio" name="dispatch_same_as_home" value="1"><span>Yes</span></label><label><input type="radio" name="dispatch_same_as_home" value="0"><span>No</span></label></div>
+                    </fieldset>
+                    <div class="grid span-2" data-show-if="dispatch_same_as_home=0">
+                      <div class="sub-head span-2"><h3>Home dispatch address</h3><p>Fill this only when the dispatch address is different from your current home address.</p></div>
+                      <div class="field span-2">
+                        <label class="label" for="h-street">Street number &amp; name</label>
+                        <input class="control" id="h-street" name="dispatch_street_number_name" type="text" autocomplete="address-line1" required data-msg="Enter your street number and name">
+                      </div>
+                      <div class="field">
+                        <label class="label" for="h-unit">Unit number <span class="opt">(optional)</span></label>
+                        <input class="control" id="h-unit" name="dispatch_unit_number" type="text" autocomplete="address-line2">
+                      </div>
+                      <div class="field">
+                        <label class="label" for="h-pin">PIN</label>
+                        <input class="control" id="h-pin" name="dispatch_pin" type="text" inputmode="numeric" autocomplete="postal-code" required data-msg="Enter the PIN code">
+                      </div>
+                      <div class="field">
+                        <label class="label" for="h-city">City</label>
+                        <input class="control" id="h-city" name="dispatch_city" type="text" autocomplete="address-level2" required data-msg="Enter the city">
+                      </div>
+                      <div class="field">
+                        <label class="label" for="h-prov">Province</label>
+                        <input class="control" id="h-prov" name="dispatch_province" type="text" autocomplete="address-level1" required data-msg="Enter the province or state">
+                      </div>
+                      <div class="field span-2">
+                        <span class="label">Country of residence</span>
+                        <div class="static" data-residence>—</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="step" data-step="docs-tel" aria-labelledby="h-docs-tel">
+          <header class="step-head">
+            <p class="eyebrow" data-eyebrow></p>
+            <h1 id="h-docs-tel" tabindex="-1">Documents &amp; submit</h1>
+            <p class="lede">Your passport and visa, then the terms.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="block-head"><h2>IDs &amp; Validation</h2><p>Upload PDF/JPG/PNG documents only. Max per file: 2MB. Max total selected files per submit: 5.2MB.</p></div>
+              <div class="uploads">
+                <div class="field" data-upload>
+                  <label class="label" for="u-t-pic">Upload the picture page of your passport <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-t-pic" type="file" name="passport_picture_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+                <div class="field" data-upload>
+                  <label class="label" for="u-t-addr">Upload the address page of your passport <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-t-addr" type="file" name="passport_address_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+              </div>
+              <div class="grid" style="margin-top:22px">
+                <fieldset class="field span-2" data-required data-msg="Choose Yes or No">
+                  <legend class="label">Have you received your Canada entry visa?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="has_entry_visa" value="1"><span>Yes</span></label><label><input type="radio" name="has_entry_visa" value="0"><span>No</span></label></div>
+                </fieldset>
+                <div class="field span-2" data-upload data-show-if="has_entry_visa=1">
+                  <label class="label" for="u-t-visa">Upload your visa <span class="opt">(optional)</span></label>
+                  <div class="drop"><input id="u-t-visa" type="file" name="visa_file" accept=".pdf,.jpg,.jpeg,.png"><span class="drop-t" aria-hidden="true">Choose file</span></div>
+                  <div class="file" hidden><span class="file-meta"><span class="file-name"></span><span class="file-size"></span></span><button type="button" class="text-btn" data-remove>Remove<span class="sr-only"> file</span></button></div>
+                </div>
+                <div class="field" data-show-if="has_entry_visa=0">
+                  <label class="label" for="t-visa-date">Expected visa receipt date</label>
+                  <input class="control" id="t-visa-date" name="expected_visa_receipt_date" type="date" required data-min-today data-msg="Choose the date you expect your visa">
+                </div>
+              </div>
+              <div class="meter" data-meter="form-finalize">
+                <div class="meter-row"><span>Files added</span><b data-meter-text>0 KB of 5.2 MB</b></div>
+                <div class="bar"><i data-meter-bar></i></div>
+              </div>
+            </div>
+            <div class="block">
+              <details class="sum-details">
+                <summary>Check your answers <svg class="i"><use href="#i-down"/></svg></summary>
+                <div class="summary" id="tel-summary"></div>
+              </details>
+            </div>
+            <div class="block">
+              <div class="block-head"><h2>Read Terms &amp; Conditions</h2></div>
+              <div class="checks-stack">
+                <div class="field">
+                  <label class="check"><input type="checkbox" name="consent_personal_info" value="1" required data-msg="Tick this box to continue"><span>By checking this box, you consent to the collection and use of your personal information to facilitate activation of your services.</span></label>
+                </div>
+                <div class="field">
+                  <label class="check"><input type="checkbox" name="consent_terms" value="1" required data-msg="Tick this box to continue"><span>By checking this box, you confirm that you have read and accepted the applicable service agreement and billing terms for the selected destination.</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <!-- ═════════════ DONE ═════════════ -->
+      <section class="step" data-step="done" aria-labelledby="h-done">
+        <div class="done">
+          <h1 id="h-done" tabindex="-1" data-done-title>Your request is submitted</h1>
+          <p class="lede" data-done-text></p>
+          <p class="note">Prototype: nothing was sent. On the live page the server shows this screen after it saves the request.</p>
+          <button type="button" class="btn btn-ghost" data-start-over>Start a new application</button>
+        </div>
+      </section>
+
+      <div class="actions" data-actions>
+        <button type="button" class="btn btn-ghost" id="btn-back">Back</button>
+        <p class="status" role="status" aria-live="polite" id="form-status"></p>
+        <button type="button" class="btn btn-primary" id="btn-next"><span data-next-label>Continue</span></button>
+      </div>
+    </main>
+
+    <!-- desktop: the steps, the selection and help beside the form -->
+    <aside class="side" aria-label="Your application">
+      <h2 class="side-title">Your application</h2>
+      <ol class="stepper" data-stepper aria-label="Steps"></ol>
+      <div class="picked" data-picked hidden>
+        <h3 class="picked-head">Your selection</h3>
+        <dl data-picked-list></dl>
+      </div>
+      <div class="side-help">
+        <b>Need help?</b>
+        <!-- BLADE: partner contact name -->
+        <p>Contact Anjan Banerji for support with this application.</p>
+        <button type="button" class="link-btn" data-open-help>Help and upload rules<svg class="i"><use href="#i-chev"/></svg></button>
+      </div>
+    </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-note">Your answers stay in this browser tab until you submit. Files: PDF, JPG or PNG, up to 2 MB each.</p>
+    <div class="foot-meta">
+      <!-- BLADE: partner name + contact -->
+      <span>Applying through Aether Connect Digital · Contact: Anjan Banerji</span>
+      <label class="lang"><span class="sr-only">Language</span><select><option>English</option></select></label>
+    </div>
+  </div>
+</footer>
+
+<!-- plan details -->
+<dialog id="plan-dialog" aria-labelledby="pd-title">
+  <div class="sheet-head">
+    <div><h2 id="pd-title">Plan Details</h2><p id="pd-meta"></p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div><h3 style="margin-bottom:12px">Included details</h3><ul class="checks" id="pd-list"></ul></div>
+    <p class="fine" id="pd-notes"></p>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-ghost" data-close>Close</button>
+    <button type="button" class="btn btn-primary" id="pd-select">Select this plan</button>
+  </div>
+</dialog>
+
+<!-- help -->
+<dialog id="help-dialog" aria-labelledby="hd-title">
+  <div class="sheet-head">
+    <div><h2 id="hd-title">Need help?</h2><p>Aether Connect Digital</p></div>
+    <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p>Contact Anjan Banerji for support with this application.</p>
+    <div class="note"><svg class="i"><use href="#i-file"/></svg><span>Upload PDF, JPG, JPEG, or PNG files. Max per file: 2MB. Max total per submit: 5.2MB.</span></div>
+    <div class="note"><svg class="i"><use href="#i-shield"/></svg><span>Your data is protected while your pre-arrival application is submitted.</span></div>
+  </div>
+  <div class="sheet-foot">
+    <button type="button" class="btn btn-ghost" data-start-over>Start over</button>
+    <button type="button" class="btn btn-primary" data-close>Back to the form</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* PROTOTYPE: true intercepts every submit. In production set false (see HANDOFF.md). */
+const PROTOTYPE = true;
+
+/* BLADE: everything in DATA is what the server already renders for this partner link. */
+const DATA = {
+  partner: { name: 'Aether Connect Digital', contact: 'Anjan Banerji' },
+  routes: {
+    autocomplete: 'https://partner.aelixar.com/08YNVEKGR3/address-autocomplete'
+  },
+  countries: [{ key: 'canada', label: 'Canada' }],
+  journeys: [
+    { code: 'banking_only', name: 'Banking only', desc: 'Core KYC + additional BMO banking details.' }
+  ],
+  /* demo only: what a partner with every journey switched on would see */
+  demoJourneys: [
+    { code: 'telecom_only', name: 'Telecom only', desc: 'A Canadian mobile plan and SIM, ready for your arrival.' },
+    { code: 'telecom_banking', name: 'Telecom + Banking', desc: 'A mobile plan plus BMO banking, in one application.' },
+    { code: 'banking_only', name: 'Banking only', desc: 'Core KYC + additional BMO banking details.' }
+  ],
+  plans: [
+    { key: 'telus-40', banking: false, title: 'TELUS', duration: '1', durationLabel: '1 Month', price: '$40 / month', payment: '',
+      subtitle: '100GB 5G data', badge: 'Most data on TELUS', description: 'Recommended TELUS option',
+      logo: 'https://aelixar-partner-lead.objectstore.e2enetworks.net/plan-logos/static-plan-logo-1786639087-OXV4s3aJ.jpeg',
+      details: ['Unlimited Canada-wide calling & text', '1000 international minutes', 'Caller ID & Voicemail', '$80 activation fee waived', 'No contract SIM'],
+      notes: 'Telus include 1,000 long-distance minutes to select countries, Koodo provides unlimited calls to 27 countries including Indian and the USA. Select countries include India, China, Hong Kong, UK, Mexico and Bangladesh.' },
+    { key: 'koodo-35', banking: false, title: 'Koodo', duration: '1', durationLabel: '1 Month', price: '$35 / month', payment: '',
+      subtitle: '75GB Shock-Free data', badge: '', description: 'High-value Koodo option',
+      logo: 'https://aelixar-partner-lead.objectstore.e2enetworks.net/plan-logos/static-plan-logo-1786639112-fDeMIIfn.jpeg',
+      details: ['Unlimited Canada-wide calling & text', 'Unlimited international calling to 27 countries', 'Caller ID & Voicemail', '$80 activation fee waived', 'No contract SIM'],
+      notes: 'Telus include 1,000 long-distance minutes to select countries, Koodo provides unlimited calls to 27 countries including Indian and the USA. Select countries include India, China, Hong Kong, UK, Mexico and Bangladesh.' },
+    { key: 'koodo-30', banking: false, title: 'Koodo', duration: '1', durationLabel: '1 Month', price: '$30 / month', payment: '',
+      subtitle: '50GB Shock-Free data', badge: 'Most popular plan', description: 'High-value Koodo option',
+      logo: 'https://aelixar-partner-lead.objectstore.e2enetworks.net/plan-logos/static-plan-logo-1786639128-MUUfn2ny.jpeg',
+      details: ['Unlimited Canada-wide calling & text', 'Unlimited international calling to 27 countries', 'Caller ID & Voicemail', '$80 activation fee waived', 'No contract SIM'],
+      notes: 'Telus include 1,000 long-distance minutes to select countries, Koodo provides unlimited calls to 27 countries including Indian and the USA. Select countries include India, China, Hong Kong, UK, Mexico and Bangladesh.' },
+    { key: 'bmo-newstart', banking: true, title: 'BMO NewStart', duration: '1', durationLabel: '1 Month', price: '0', payment: '',
+      subtitle: 'No monthly fee for 2 years', badge: 'Most popular plan', description: 'BMO banking offer for newcomers to Canada',
+      logo: 'https://aelixar-partner-lead.objectstore.e2enetworks.net/plan-logos/static-plan-logo-1786638782-V07ePywj.jpeg',
+      details: ['No monthly plan fees for 2 years', 'Unlimited transactions and Interac e-Transfers', 'No-fee BMO Global Money Transfers', 'Up to $900 cash bonus on eligible accounts', 'No annual fee credit card options', 'No Canadian credit history required for eligible newcomer credit cards', 'Access to 850+ BMO branches across Canada', 'BMO NewStart Program for eligible permanent residents and foreign workers'],
+      notes: 'Eligibility and offer terms apply. BMO NewStart eligibility generally requires that the customer is a permanent resident or foreign worker who arrived in Canada within the last five years. The two-year monthly fee waiver applies to the eligible Performance Plan. Additional transaction, service and product fees may apply. Cash bonuses and other promotional offers are subject to eligibility and terms.' }
+  ],
+  provinces: ['Ontario', 'British Columbia', 'Alberta', 'Manitoba', 'Quebec', 'Nova Scotia', 'Saskatchewan', 'New Brunswick', 'Newfoundland and Labrador', 'Prince Edward Island', 'Northwest Territories', 'Nunavut', 'Yukon'],
+  dialCodes: { India: '+91', Nepal: '+977', Canada: '+1' },
+  limits: { file: 2097152, total: 5452595, fileLabel: '2 MB', totalLabel: '5.2 MB' },
+  services: {
+    student_gic: { title: 'Start Student GIC', review: 'Student GIC application support', submit: 'Submit Student GIC Request', done: 'Your Student GIC request is submitted' },
+    chequing_account: { title: 'Open Chequing Account', review: 'Pre-arrival chequing application support', submit: 'Submit Chequing Request', done: 'Your chequing request is submitted' }
+  }
+};
+
+const STEP_META = {
+  'service':     { title: 'Choose your services',   desc: 'Mobile plan, destination, and journey.' },
+  'about-bank':  { title: 'Personal information',   desc: 'Name, contact and eligibility.' },
+  'about-kyc':   { title: 'Personal information',   desc: 'Personal details and passport.' },
+  'move-gic':    { title: 'Your plans in Canada',   desc: 'Arrival, school and province.' },
+  'move-cheq':   { title: 'Your plans in Canada',   desc: 'Status, arrival and province.' },
+  'sim-setup':   { title: 'Mobile plan setup',      desc: 'SIM type and activation.' },
+  'docs-bank':   { title: 'Documents & KYC',        desc: 'Passport, PAN and files.' },
+  'review-bank': { title: 'Review & submit',        desc: 'Verify and complete the application.' },
+  'arrival-sim': { title: 'Arrival & SIM delivery', desc: 'Arrival, address in Canada, SIM.' },
+  'docs-tel':    { title: 'Documents & submit',     desc: 'Passport, visa and terms.' }
+};
+
+/* ── helpers ─────────────────────────────────────────────────────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const fmtBytes = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(/\.0$/, '')} MB` : `${Math.max(1, Math.ceil(b / 1024))} KB`;
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const fmtDate = (v) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; const d = new Date(v + 'T00:00:00'); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+const params = new URLSearchParams(location.search);
+const DRAFT_KEY = 'aelixar-prearrival-draft-v1';
+let mode = params.get('journeys') === 'all' ? 'all' : 'partner';
+
+const state = { country: '', journey: '', plan: '', service: '', step: 'service', duration: '' };
+let reached = new Set(['service']);
+
+const sections = Object.fromEntries($$('.step').map((s) => [s.dataset.step, s]));
+const forms = { bank: $('#form-banking'), profile: $('#form-profile'), finalize: $('#form-finalize') };
+const btnNext = $('#btn-next'), btnBack = $('#btn-back'), statusEl = $('#form-status');
+
+const journeys = () => (mode === 'all' ? DATA.demoJourneys : DATA.journeys);
+const planByKey = (k) => DATA.plans.find((p) => p.key === k) || null;
+const bankingPlan = () => DATA.plans.find((p) => p.banking) || null;
+const hasBanking = () => ['banking_only', 'telecom_banking'].includes(state.journey);
+const plansForJourney = () => {
+  if (!state.journey) return [];
+  return state.journey === 'banking_only' ? DATA.plans.filter((p) => p.banking) : DATA.plans.filter((p) => !p.banking);
+};
+
+function flow() {
+  const move = state.service === 'chequing_account' ? 'move-cheq' : 'move-gic';
+  if (state.journey === 'telecom_only') return ['service', 'about-kyc', 'sim-setup', 'arrival-sim', 'docs-tel'];
+  if (state.journey === 'telecom_banking') return ['service', 'about-bank', move, 'sim-setup', 'docs-bank', 'review-bank'];
+  return ['service', 'about-bank', move, 'docs-bank', 'review-bank'];
+}
+
+/* ── one-time field setup ─────────────────────────────────────────────── */
+$$('[data-provinces]').forEach((sel) => {
+  sel.innerHTML = '<option value="">Select province or territory</option>' + DATA.provinces.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+});
+$$('[data-min-today]').forEach((i) => { i.min = todayISO(); });
+$$('[data-max-today]').forEach((i) => { i.max = todayISO(); });
+
+/* error slots under every field */
+let errSeq = 0;
+$$('.field').forEach((field) => {
+  const p = document.createElement('p');
+  p.className = 'error'; p.id = `err-${++errSeq}`; p.hidden = true;
+  p.innerHTML = `${icon('alert')}<span></span>`;
+  field.appendChild(p);
+});
+
+/* labels sit inside the text fields: in the middle while a field is empty, small at the top once it has a value.
+   A label too long to rest in the middle stays at the top; one too long for a line wraps onto two. */
+$$('.field').forEach((field) => {
+  if (field.matches('fieldset, [data-upload]') || !$(':scope > .label', field)) return;
+  if (!$(':scope > .control, :scope > .phone, :scope > .ac, :scope > .static', field)) return;
+  field.classList.add('float');
+  if ($(':scope > input[type="date"]', field)) field.classList.add('is-date');
+  if ($(':scope > .phone', field)) field.classList.add('is-phone');
+  if ($(':scope > .static', field)) field.classList.add('is-static');
+});
+function syncFloat(field) {
+  const c = $('input:not([type="hidden"]):not([data-cc]), select:not([data-cc])', field);
+  field.classList.toggle('is-empty', !!c && !c.value);
+}
+const syncFloats = () => $$('.field.float').forEach(syncFloat);
+function fitLabels() {
+  $$('.field.float').forEach((f) => {
+    if (!f.offsetParent) return;
+    const l = $(':scope > .label', f);
+    f.classList.remove('is-long', 'is-2line');
+    f.classList.add('measure-rest');
+    const rests = l.scrollWidth <= l.clientWidth + 1;
+    f.classList.replace('measure-rest', 'measure-raise');
+    const oneLine = l.scrollWidth <= l.clientWidth + 1;
+    f.classList.remove('measure-raise');
+    f.classList.toggle('is-long', !rests);
+    f.classList.toggle('is-2line', !oneLine);
+  });
+}
+
+/* ── service step rendering ───────────────────────────────────────────── */
+const flagCA = '<svg class="flag" viewBox="0 0 9600 4800" aria-hidden="true"><use href="#i-flag-ca"/></svg>';
+
+function renderWhere() {
+  const blk = $('#blk-where');
+  const cs = DATA.countries, js = journeys();
+  const country = cs[0];
+  const destRow = `<div class="info-row"><dt>Destination</dt><dd><span class="info-val">${flagCA}${esc(country.label)}</span></dd></div>`;
+  let html = '';
+  if (cs.length === 1 && js.length === 1) {
+    html = `<dl class="info">${destRow}
+      <div class="info-row"><dt>Customer journey</dt><dd><span>${esc(js[0].name)}</span><small>${esc(js[0].desc)}</small></dd></div></dl>`;
+  } else {
+    html += `<div class="subq"><h2 class="subq-title" id="h-country">Countries</h2>`;
+    if (cs.length === 1) {
+      html += `<dl class="info">${destRow}</dl>`;
+    } else {
+      html += `<div class="choices cols-3" role="radiogroup" aria-labelledby="h-country">${cs.map((c) => `
+        <label class="choice"><input type="radio" name="country_choice" value="${esc(c.key)}"><span class="choice-body"><span class="choice-title">${esc(c.label)}</span></span></label>`).join('')}</div>`;
+    }
+    html += `</div>`;
+    if (js.length > 1) {
+      html += `<div class="subq"><h2 class="subq-title" id="h-journey">Select customer journey</h2>
+        <div class="choices cols-3" role="radiogroup" aria-labelledby="h-journey">${js.map((j) => `
+        <label class="choice"><input type="radio" name="journey_choice" value="${esc(j.code)}">
+          <span class="choice-body"><span class="choice-title">${esc(j.name)}</span><span class="choice-desc">${esc(j.desc)}</span></span></label>`).join('')}</div>
+        <p class="block-error" id="err-journey" hidden>${icon('alert')}<span></span></p></div>`;
+    }
+  }
+  blk.innerHTML = html;
+}
+
+function parsePrice(price) {
+  const m = /^(\$[\d.,]+)\s*(.*)$/.exec(String(price || '').trim());
+  return m ? { amount: m[1], per: m[2] } : null;
+}
+
+function planCard(p, multi) {
+  const pr = parsePrice(p.price);
+  const shown = p.banking ? 4 : 3;
+  const more = p.details.length - shown;
+  const head = p.banking
+    ? `<span class="plan-lead">${esc(p.subtitle)}</span>`
+    : `${pr ? `<span class="plan-price"><strong>${esc(pr.amount)}</strong><span>${esc(pr.per)}</span></span>` : ''}<span class="plan-sub">${esc(p.subtitle)}</span>`;
+  return `<div class="plan" data-plan="${esc(p.key)}">
+    <input type="radio" name="plan_choice" id="plan-${esc(p.key)}" value="${esc(p.key)}">
+    <label class="plan-main" for="plan-${esc(p.key)}">
+      <span class="plan-top"><span class="plan-logo"><img src="${esc(p.logo)}" alt="${esc(p.title)} logo" loading="lazy"></span>${p.badge ? `<span class="plan-tag">${esc(p.badge)}</span>` : ''}</span>
+      ${head}
+      <span class="plan-desc">${esc(p.description)}</span>
+      <ul class="plan-list">${p.details.slice(0, shown).map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+    </label>
+    <div class="plan-foot"><button type="button" class="link-btn" data-plan-details="${esc(p.key)}">${more > 0 ? `View all ${p.details.length} details` : 'View details'}${icon('chev')}</button></div>
+  </div>`;
+}
+
+function renderPlans() {
+  const blk = $('#blk-plans');
+  const list = plansForJourney();
+  blk.hidden = !state.journey;
+  if (!state.journey) return;
+  const durations = [...new Set(list.map((p) => p.durationLabel))];
+  if (!durations.includes(state.duration)) state.duration = durations[0] || '';
+  const tabs = $('#dur-tabs');
+  tabs.hidden = durations.length < 2;
+  tabs.innerHTML = durations.map((d) => `<button type="button" class="tab" role="tab" aria-selected="${d === state.duration}" data-duration="${esc(d)}">${esc(d)}</button>`).join('');
+  const visible = durations.length < 2 ? list : list.filter((p) => p.durationLabel === state.duration);
+  const el = $('#plan-list');
+  el.className = 'plans' + (visible.length > 1 ? ' multi' : '');
+  el.innerHTML = visible.map((p) => planCard(p, visible.length > 1)).join('');
+  $('#h-plans').textContent = 'Our Plans';
+}
+
+function renderBankBlock() {
+  const blk = $('#blk-bank');
+  const show = hasBanking() && (state.journey === 'telecom_banking' || !!state.plan);
+  blk.hidden = !show;
+  const offer = $('#bank-offer');
+  const bp = bankingPlan();
+  if (state.journey === 'telecom_banking' && bp) {
+    offer.innerHTML = `<div class="offer"><span class="plan-logo"><img src="${esc(bp.logo)}" alt="${esc(bp.title)} logo" loading="lazy"></span>
+      <span class="offer-txt"><span>Banking offer included</span><b>${esc(bp.title)} · ${esc(bp.subtitle)}</b></span>
+      <button type="button" class="link-btn" data-plan-details="${esc(bp.key)}" data-no-select>View details${icon('chev')}</button></div>`;
+  } else offer.innerHTML = '';
+}
+
+function syncChecked() {
+  $$('.choice, .check').forEach((el) => { const i = $('input', el); el.classList.toggle('is-checked', !!i && i.checked); });
+  $$('.plan').forEach((el) => { const i = $(':scope > input', el); el.classList.toggle('is-checked', !!i && i.checked); });
+}
+
+function reflectServiceInputs() {
+  $$('input[name="country_choice"]').forEach((r) => { r.checked = r.value === state.country; });
+  $$('input[name="journey_choice"]').forEach((r) => { r.checked = r.value === state.journey; });
+  $$('input[name="plan_choice"]').forEach((r) => { r.checked = r.value === state.plan; });
+  $$('input[name="bmo_service_radio"]').forEach((r) => { r.checked = r.value === state.service; });
+  syncChecked();
+}
+
+function autoSelect() {
+  if (DATA.countries.length === 1) state.country = DATA.countries[0].key;
+  const js = journeys();
+  if (js.length === 1) state.journey = js[0].code;
+  const list = plansForJourney();
+  if (list.length === 1) state.plan = list[0].key;
+  if (state.plan && !list.some((p) => p.key === state.plan)) state.plan = '';
+}
+
+function renderService() {
+  autoSelect();
+  renderWhere();
+  renderPlans();
+  renderBankBlock();
+  reflectServiceInputs();
+}
+
+/* ── hidden inputs + flow ─────────────────────────────────────────────── */
+function telecomPlan() {
+  const p = planByKey(state.plan);
+  return p && !p.banking ? p : null;
+}
+
+function updateHidden() {
+  const p = planByKey(state.plan);
+  const tp = telecomPlan();
+  const payloadPlan = state.journey === 'banking_only' ? p : tp;
+  const map = {
+    country: state.country,
+    journey: state.journey,
+    service: hasBanking() ? state.service : '',
+    planName: payloadPlan ? payloadPlan.title : '',
+    planDuration: payloadPlan ? payloadPlan.duration : '',
+    planPrice: payloadPlan ? payloadPlan.price : '',
+    planPayment: payloadPlan ? payloadPlan.payment : '',
+    planPayload: payloadPlan ? JSON.stringify({ title: payloadPlan.title, duration: payloadPlan.duration, price: payloadPlan.price, paymentText: payloadPlan.payment, subtitle: payloadPlan.subtitle, logo: payloadPlan.logo, details: payloadPlan.details, notes: payloadPlan.notes, journeyCode: state.journey }) : 'null',
+    carrier: tp ? `${tp.title} · ${tp.price}` : ''
+  };
+  $$('[data-h]').forEach((i) => { i.value = map[i.dataset.h] ?? ''; });
+}
+
+function valueOf(root, name) {
+  const els = $$(`[name="${name}"]`, root);
+  if (!els.length) return '';
+  if (els[0].type === 'radio') return (els.find((e) => e.checked) || {}).value || '';
+  return els[0].value;
+}
+
+function applyConditions() {
+  const f = flow();
+  $$('[data-show-if]').forEach((w) => {
+    const sec = w.closest('.step');
+    const rule = w.dataset.showIf, at = rule.indexOf('=');
+    const name = rule.slice(0, at), vals = rule.slice(at + 1).split('|');
+    w.hidden = !vals.includes(valueOf(sec, name));
+  });
+  $$('.step').forEach((sec) => {
+    const inFlow = sec.dataset.step === 'service' || f.includes(sec.dataset.step);
+    $$('input, select, textarea', sec).forEach((c) => {
+      c.disabled = !inFlow || !!c.closest('[data-show-if][hidden]');
+    });
+  });
+  /* sim_dispatch_mode follows the SIM option */
+  const opt = valueOf(sections['arrival-sim'], 'sim_option');
+  $('#a-dispatch-mode').value = opt === 'Physical SIM' ? 'home' : opt === 'Physical SIM (Available with Agency)' ? 'agency' : '';
+  const res = valueOf(sections['about-kyc'], 'current_country');
+  $('[data-residence]').textContent = res || 'From your personal information';
+  fitLabels();
+}
+
+function applyFlow() {
+  const owner = state.journey === 'telecom_banking' ? 'form-banking' : 'form-profile';
+  $$('[name]', sections['sim-setup']).forEach((c) => c.setAttribute('form', owner));
+  $$('[data-combined]', forms.bank).forEach((i) => { i.disabled = state.journey !== 'telecom_banking'; });
+  updateHidden();
+  applyConditions();
+  const svc = DATA.services[state.service] || DATA.services.student_gic;
+  $('[data-review-title]').textContent = svc.review;
+  renderChosenPlan();
+  renderPicked();
+}
+
+function renderChosenPlan() {
+  const tp = telecomPlan();
+  const el = $('[data-chosen-plan]');
+  el.innerHTML = tp ? `<span class="plan-logo"><img src="${esc(tp.logo)}" alt="${esc(tp.title)} logo" loading="lazy"></span>
+    <span class="chosen-txt"><span>Carrier / plan</span><b>${esc(tp.title)} · ${esc(tp.price)}</b><span>${esc(tp.subtitle)}</span></span>
+    <button type="button" class="link-btn" data-goto="service">Change plan</button>` : '';
+}
+
+function renderPicked() {
+  const rows = [];
+  const c = DATA.countries.find((x) => x.key === state.country);
+  const j = journeys().find((x) => x.code === state.journey);
+  const p = planByKey(state.plan);
+  if (c) rows.push(['Destination', c.label]);
+  if (j) rows.push(['Journey', j.name]);
+  if (p) rows.push(['Plan', p.banking ? p.title : `${p.title} · ${p.price}`]);
+  if (hasBanking() && state.service) rows.push(['Service', DATA.services[state.service].title]);
+  $('[data-picked]').hidden = !rows.length;
+  $('[data-picked-list]').innerHTML = rows.map(([k, v]) => `<div class="picked-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+
+/* ── steppers + progress ─────────────────────────────────────────────── */
+function renderSteppers() {
+  const f = flow();
+  const done = state.step === 'done';
+  const cur = done ? f.length : f.indexOf(state.step);
+  const html = f.map((id, i) => {
+    const cls = i < cur ? 'is-done' : i === cur ? 'is-current' : 'is-todo';
+    const can = !done && reached.has(id) && i !== cur;
+    return `<li class="st ${cls}"><button type="button" class="st-btn" data-goto="${id}" ${can ? '' : 'disabled'} ${i === cur ? 'aria-current="step"' : ''}>
+      <span class="st-num">${i < cur ? icon('check') : i + 1}</span><span class="st-title">${esc(STEP_META[id].title)}${i < cur ? '<span class="sr-only">, done</span>' : ''}</span>${can && i < cur ? '<span class="st-edit" aria-hidden="true">Edit</span>' : ''}</button></li>`;
+  }).join('');
+  $$('[data-stepper]').forEach((ol) => { ol.innerHTML = html; });
+  const pct = done ? 100 : Math.round(((cur + 1) / f.length) * 100);
+  $('[data-pct-bar]').style.width = `${pct}%`;
+  $('[data-mprog-count]').textContent = done ? 'Application submitted' : `Step ${cur + 1} of ${f.length}`;
+}
+
+/* ── step display ────────────────────────────────────────────────────── */
+function updateActions() {
+  const f = flow(), i = f.indexOf(state.step);
+  const actions = $('[data-actions]');
+  actions.hidden = state.step === 'done';
+  btnBack.hidden = i <= 0;
+  let label = 'Continue';
+  if (i === f.length - 1) {
+    label = state.journey === 'telecom_only' ? 'Submit Application' : (DATA.services[state.service] || DATA.services.student_gic).submit;
+  } else if (state.journey === 'telecom_only' && state.step === 'sim-setup') label = 'Save and continue';
+  $('[data-next-label]').textContent = label;
+}
+
+function setEyebrows() {
+  const f = flow();
+  $$('[data-eyebrow]').forEach((e) => {
+    const id = e.closest('.step').dataset.step, i = f.indexOf(id);
+    e.textContent = i >= 0 ? `Step ${i + 1} of ${f.length}` : '';
+  });
+}
+
+function showStep(id, { focus = true } = {}) {
+  state.step = id;
+  if (id !== 'done') reached.add(id);
+  $$('.step').forEach((s) => s.classList.toggle('is-active', s.dataset.step === id));
+  fitLabels();
+  setEyebrows();
+  const f = flow();
+  if (id === 'review-bank') buildSummary($('#bank-summary'), f.slice(0, f.indexOf('review-bank')));
+  if (id === 'docs-tel') buildSummary($('#tel-summary'), f.slice(0, f.indexOf('docs-tel')));
+  updateActions();
+  renderSteppers();
+  setStatus('');
+  closeStepList();
+  $('.foot-note').hidden = id === 'done';
+  if (focus) {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const h = $('h1', sections[id]);
+    if (h) h.focus({ preventScroll: true });
+  }
+  $('[data-announce]').textContent = id === 'done' ? 'Application submitted' : `Step ${f.indexOf(id) + 1} of ${f.length}: ${STEP_META[id].title}`;
+  saveDraft();
+}
+
+function setStatus(msg, kind = 'error') {
+  statusEl.className = 'status' + (kind === 'info' ? ' is-info' : '');
+  statusEl.innerHTML = msg ? `${kind === 'info' ? '' : icon('alert')}<span>${esc(msg)}</span>` : '';
+}
+
+/* ── validation ──────────────────────────────────────────────────────── */
+const limits = DATA.limits;
+
+function fileProblem(file) {
+  if (!file) return '';
+  if (!/\.(pdf|jpe?g|png)$/i.test(file.name)) return `"${file.name}" is not a PDF, JPG or PNG. Choose one of those file types.`;
+  if (file.size > limits.file) return `"${file.name}" is ${fmtBytes(file.size)}. Each file can be up to ${limits.fileLabel}.`;
+  return '';
+}
+
+function controlOf(field) {
+  return $('input:not([type="hidden"]):not([data-cc]), select:not([data-cc]), textarea', field);
+}
+
+function checkField(field) {
+  if (field.closest('[data-show-if][hidden]')) return '';
+  const radios = $$('input[type="radio"]', field);
+  if (radios.length) {
+    if (radios[0].disabled) return '';
+    return field.hasAttribute('data-required') && !radios.some((r) => r.checked) ? (field.dataset.msg || 'Choose an answer') : '';
+  }
+  const cb = $('input[type="checkbox"]', field);
+  if (cb) return !cb.disabled && cb.required && !cb.checked ? (cb.dataset.msg || 'Tick the box to continue') : '';
+  /* a rejected file is cleared on the spot and its message stays under the tile; it never blocks */
+  if (field.hasAttribute('data-upload')) return '';
+  const c = controlOf(field);
+  if (!c || c.disabled) return '';
+  const v = c.value.trim();
+  if (c.required && !v) return c.dataset.msg || 'Answer this question';
+  if (!v) return '';
+  if (c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email address with an @, like name@example.com';
+  if (c.dataset.pattern && !new RegExp(c.dataset.pattern).test(v.toUpperCase())) return c.dataset.patternMsg;
+  if (c.type === 'date') {
+    if (c.min && v < c.min) return 'Choose a date from today onwards';
+    if (c.max && v > c.max) return 'Choose a date before today';
+  }
+  if (c.hasAttribute('data-phone-local') && v.replace(/\D/g, '').length < 6) return 'Enter a phone number with at least 6 digits';
+  return '';
+}
+
+function setFieldError(field, msg) {
+  const err = $(':scope > .error', field);
+  field.classList.toggle('is-invalid', !!msg);
+  if (err) { err.hidden = !msg; $('span', err).textContent = msg || ''; }
+  $$('input:not([type="hidden"]), select, textarea', field).forEach((c) => {
+    if (msg) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+    const ids = (c.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== err?.id);
+    if (msg && err) ids.push(err.id);
+    if (ids.length) c.setAttribute('aria-describedby', ids.join(' ')); else c.removeAttribute('aria-describedby');
+  });
+}
+
+function meterTotal(formId) {
+  return $$('input[type="file"]').filter((i) => (i.form?.id === formId) && !i.disabled && i.files?.length)
+    .reduce((t, i) => t + i.files[0].size, 0);
+}
+
+function updateMeters() {
+  $$('[data-meter]').forEach((m) => {
+    const total = meterTotal(m.dataset.meter);
+    const over = total > limits.total;
+    m.classList.toggle('is-over', over);
+    $('[data-meter-text]', m).textContent = `${total ? fmtBytes(total) : '0 KB'} of ${limits.totalLabel}${over ? ' · over the limit' : ''}`;
+    $('[data-meter-bar]', m).style.width = `${Math.min(100, (total / limits.total) * 100)}%`;
+  });
+}
+
+function validateSection(sec) {
+  const bad = [];
+  $$('.field', sec).forEach((field) => {
+    if (field.hasAttribute('data-upload')) return;
+    const msg = checkField(field);
+    setFieldError(field, msg);
+    if (msg) bad.push(field);
+  });
+  const meter = $('[data-meter]', sec);
+  let overMsg = '';
+  if (meter && meterTotal(meter.dataset.meter) > limits.total) {
+    overMsg = `Your files add up to ${fmtBytes(meterTotal(meter.dataset.meter))}. The limit is ${limits.totalLabel} per submit: remove a file or use smaller ones.`;
+  }
+  if (bad.length || overMsg) {
+    const n = bad.length;
+    setStatus(n ? `${n} answer${n > 1 ? 's' : ''} need${n > 1 ? '' : 's'} attention${overMsg ? ', and the files are too large' : ''}` : overMsg);
+    const first = bad[0];
+    if (first) {
+      const target = $('input:not([type="hidden"]):not(:disabled), select:not(:disabled):not([data-cc]), textarea', first);
+      if (target) { target.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    } else meter.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    return false;
+  }
+  return true;
+}
+
+function showBlockError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.hidden = !msg;
+  $('span', el).textContent = msg || '';
+}
+
+function validateService() {
+  let first = null;
+  const fail = (id, msg, focusSel) => { showBlockError(id, msg); if (!first) first = focusSel; };
+  showBlockError('err-journey', ''); showBlockError('err-plan', ''); showBlockError('err-service', '');
+  if (!state.journey) fail('err-journey', 'Choose a customer journey to continue.', 'input[name="journey_choice"]');
+  else {
+    const needPlan = state.journey === 'banking_only' ? !state.plan : !telecomPlan();
+    if (needPlan) fail('err-plan', 'Please select a plan before continuing.', 'input[name="plan_choice"]');
+    if (hasBanking() && !state.service && !$('#blk-bank').hidden) fail('err-service', 'Please select a BMO Banking Service before continuing.', 'input[name="bmo_service_radio"]');
+  }
+  if (first) {
+    const n = $$('.block-error:not([hidden])', sections.service).length;
+    setStatus(`${n} choice${n > 1 ? 's' : ''} still to make`);
+    const el = $(first);
+    if (el) { el.focus({ preventScroll: true }); el.closest('.block, .subq')?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    return false;
+  }
+  return true;
+}
+
+/* ── summary ─────────────────────────────────────────────────────────── */
+function labelText(field) {
+  const l = $(':scope > .label, :scope > legend', field);
+  if (!l) return '';
+  const c = l.cloneNode(true);
+  $$('.opt', c).forEach((x) => x.remove());
+  return c.textContent.replace(/\s+/g, ' ').trim();
+}
+
+function displayValue(field) {
+  const radios = $$('input[type="radio"]', field);
+  if (radios.length) {
+    const r = radios.find((x) => x.checked);
+    if (!r) return '';
+    const t = r.closest('label');
+    return $('.choice-title', t) ? [$('.choice-title', t).textContent, $('.choice-desc', t)?.textContent].filter(Boolean).join(' · ') : t.textContent.trim();
+  }
+  const cb = $('input[type="checkbox"]', field);
+  if (cb) return cb.checked ? 'Confirmed' : '';
+  const file = $('input[type="file"]', field);
+  if (file) return file.files?.length ? `${file.files[0].name} (${fmtBytes(file.files[0].size)})` : '';
+  const c = controlOf(field);
+  if (!c) return '';
+  if (c.hasAttribute('data-phone-local')) { const h = document.getElementById(c.dataset.phoneLocal); return h ? h.value : c.value; }
+  if (c.tagName === 'SELECT') return c.value ? c.selectedOptions[0].textContent : '';
+  if (c.type === 'date') return fmtDate(c.value);
+  return c.value.trim();
+}
+
+function serviceRows() {
+  const rows = [];
+  const c = DATA.countries.find((x) => x.key === state.country);
+  const j = journeys().find((x) => x.code === state.journey);
+  const p = planByKey(state.plan);
+  if (c) rows.push(['Destination', c.label]);
+  if (j) rows.push(['Customer journey', j.name]);
+  if (p) rows.push(['Plan', p.banking ? `${p.title} · ${p.subtitle}` : `${p.title} · ${p.price} · ${p.subtitle}`]);
+  if (hasBanking() && state.service) rows.push(['BMO banking service', DATA.services[state.service].title]);
+  return rows;
+}
+
+function buildSummary(container, steps) {
+  container.innerHTML = steps.map((id) => {
+    let rows;
+    if (id === 'service') rows = serviceRows();
+    else {
+      rows = $$('.field', sections[id]).filter((f) => !f.closest('[data-show-if][hidden]') && !f.querySelector(':scope > .static'))
+        .map((f) => [labelText(f), displayValue(f)]).filter(([k]) => k);
+    }
+    return `<div class="sum-group"><div class="sum-head"><h3>${esc(STEP_META[id].title)}</h3>
+      <button type="button" class="sum-edit" data-goto="${id}" aria-label="Edit ${esc(STEP_META[id].title)}">Edit</button></div>
+      <dl class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><dt>${esc(k)}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : 'Not added'}</dd></div>`).join('')}</dl></div>`;
+  }).join('');
+}
+
+/* ── navigation ──────────────────────────────────────────────────────── */
+async function next() {
+  const f = flow(), i = f.indexOf(state.step);
+  const ok = state.step === 'service' ? validateService() : validateSection(sections[state.step]);
+  if (!ok) return;
+  if (i === f.length - 1) return submitFlow();
+  if (state.journey === 'telecom_only' && state.step === 'sim-setup') {
+    const saved = await saveProfile();
+    if (!saved) return;
+  }
+  showStep(f[i + 1]);
+}
+
+function back() {
+  const f = flow(), i = f.indexOf(state.step);
+  if (i > 0) showStep(f[i - 1]);
+}
+
+async function saveProfile() {
+  /* Live: the profile form posts, the server stores the lead and returns this page with
+     lead_id filled and the Delivery step open (initialStep = 2), as it does today. */
+  if (!PROTOTYPE) { forms.profile.submit(); return false; }
+  btnNext.setAttribute('aria-busy', 'true');
+  setStatus('Saving your details…', 'info');
+  await new Promise((r) => setTimeout(r, 650));
+  $('[data-lead-id]').value = 'prototype-lead';
+  btnNext.removeAttribute('aria-busy');
+  setStatus('');
+  return true;
+}
+
+function submitFlow() {
+  const f = flow();
+  for (const id of f) {
+    if (id === 'service') { if (!validateServiceQuiet()) { showStep('service'); validateService(); return; } continue; }
+    if (!sectionValidQuiet(sections[id])) { showStep(id); validateSection(sections[id]); return; }
+  }
+  const form = state.journey === 'telecom_only' ? forms.finalize : forms.bank;
+  if (!PROTOTYPE) {
+    /* finalize keeps the live page's inline base64 upload step (HANDOFF.md) */
+    form.submit();
+    return;
+  }
+  const svc = DATA.services[state.service];
+  $('[data-done-title]').textContent = state.journey === 'telecom_only' ? 'Your application is submitted' : (svc ? svc.done : 'Your request is submitted');
+  const email = valueOf(state.journey === 'telecom_only' ? sections['about-kyc'] : sections['about-bank'], 'email');
+  $('[data-done-text]').textContent = `${DATA.partner.name} has your application${email ? ` for ${email}` : ''}. If anything needs to change, contact ${DATA.partner.contact}.`;
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  showStep('done');
+  skipSave = true;
+}
+
+function validateServiceQuiet() {
+  if (!state.journey) return false;
+  if (state.journey === 'banking_only' ? !state.plan : !telecomPlan()) return false;
+  if (hasBanking() && !state.service) return false;
+  return true;
+}
+function sectionValidQuiet(sec) {
+  const meter = $('[data-meter]', sec);
+  if (meter && meterTotal(meter.dataset.meter) > limits.total) return false;
+  return $$('.field', sec).every((f) => !checkField(f));
+}
+
+/* ── service choices ─────────────────────────────────────────────────── */
+function onServiceChange(e) {
+  const t = e.target;
+  if (t.name === 'country_choice') state.country = t.value;
+  if (t.name === 'journey_choice') {
+    state.journey = t.value; state.plan = ''; state.service = '';
+    reached = new Set(['service']);
+    renderPlans(); autoSelect(); renderBankBlock();
+    showBlockError('err-journey', '');
+  }
+  if (t.name === 'plan_choice') {
+    state.plan = t.value;
+    showBlockError('err-plan', '');
+    const before = $('#blk-bank').hidden;
+    renderBankBlock();
+    if (before && !$('#blk-bank').hidden) $('#blk-bank').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  if (t.name === 'bmo_service_radio') {
+    if (state.service && state.service !== t.value) reached = new Set(['service']);
+    state.service = t.value;
+    showBlockError('err-service', '');
+  }
+  reflectServiceInputs();
+  applyFlow();
+  setEyebrows();
+  renderSteppers();
+  updateActions();
+  if (!$$('.block-error:not([hidden])', sections.service).length) setStatus('');
+  saveDraft();
+}
+
+/* plan details dialog */
+const planDialog = $('#plan-dialog');
+let dialogPlan = null;
+function openPlan(key, allowSelect) {
+  const p = planByKey(key); if (!p) return;
+  dialogPlan = p;
+  $('#pd-title').textContent = p.title;
+  $('#pd-meta').textContent = p.banking ? p.subtitle : [p.durationLabel, p.price, p.subtitle].filter(Boolean).join(' · ');
+  $('#pd-list').innerHTML = p.details.length ? p.details.map((d) => `<li>${esc(d)}</li>`).join('') : '<li>No additional details available.</li>';
+  $('#pd-notes').textContent = p.notes || '';
+  const sel = $('#pd-select');
+  sel.hidden = !allowSelect;
+  sel.textContent = state.plan === p.key ? 'Selected' : 'Select this plan';
+  planDialog.showModal();
+}
+$('#pd-select').addEventListener('click', () => {
+  if (dialogPlan) {
+    const r = document.getElementById(`plan-${dialogPlan.key}`);
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  planDialog.close();
+});
+$$('dialog').forEach((d) => {
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+});
+
+/* ── uploads ─────────────────────────────────────────────────────────── */
+function renderUpload(box) {
+  const input = $('input[type="file"]', box);
+  const file = input.files?.[0];
+  const row = $('.file', box), drop = $('.drop', box);
+  if (file) {
+    const problem = fileProblem(file);
+    if (problem) { box.dataset.fileErr = problem; input.value = ''; setFieldError(box, problem); }
+    else { box.dataset.fileErr = ''; setFieldError(box, ''); }
+  }
+  const has = !!input.files?.[0];
+  drop.hidden = has; row.hidden = !has;
+  if (has) {
+    const f = input.files[0];
+    $('.file-name', row).textContent = f.name;
+    $('.file-size', row).textContent = fmtBytes(f.size);
+  }
+  updateMeters();
+}
+$$('[data-upload]').forEach((box) => {
+  const input = $('input[type="file"]', box), drop = $('.drop', box);
+  input.addEventListener('change', () => renderUpload(box));
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.add('is-over')));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('is-over')));
+  $('[data-remove]', box).addEventListener('click', () => { input.value = ''; box.dataset.fileErr = ''; setFieldError(box, ''); renderUpload(box); input.focus(); });
+});
+
+/* ── phone: code follows the country, the hidden field carries "+91 98765 43210" ── */
+function composePhone(hiddenId) {
+  const cc = $(`[data-cc="${hiddenId}"]`), local = $(`[data-phone-local="${hiddenId}"]`), hidden = document.getElementById(hiddenId);
+  const v = local.value.trim();
+  hidden.value = v ? `${cc.value} ${v}` : '';
+}
+$$('[data-cc-for]').forEach((sel) => {
+  sel.addEventListener('change', () => {
+    const id = sel.dataset.ccFor, cc = $(`[data-cc="${id}"]`);
+    if (!cc.dataset.touched && DATA.dialCodes[sel.value]) cc.value = DATA.dialCodes[sel.value];
+    composePhone(id);
+  });
+});
+$$('[data-cc]').forEach((cc) => cc.addEventListener('change', () => { cc.dataset.touched = '1'; composePhone(cc.dataset.cc); }));
+$$('[data-phone-local]').forEach((i) => i.addEventListener('input', () => composePhone(i.dataset.phoneLocal)));
+
+/* uppercase as you type (PAN, passport, postal code) */
+$$('[data-upper]').forEach((i) => i.addEventListener('input', () => {
+  const s = i.selectionStart; i.value = i.value.toUpperCase(); try { i.setSelectionRange(s, s); } catch (e) {}
+}));
+
+/* ── address autocomplete (Address in Canada) ────────────────────────── */
+const street = $('#a-street'), acList = $('#a-street-list');
+const MOCK_ADDRESSES = [ /* PROTOTYPE: the live page calls /address-autocomplete */
+  { label: '290 Bremner Blvd, Toronto, ON M5V 3L9', street_number_name: '290 Bremner Blvd', city: 'Toronto', province: 'ON', pin: 'M5V 3L9' },
+  { label: '100 Queen St W, Toronto, ON M5H 2N2', street_number_name: '100 Queen St W', city: 'Toronto', province: 'ON', pin: 'M5H 2N2' },
+  { label: '1055 Canada Pl, Vancouver, BC V6C 0C3', street_number_name: '1055 Canada Pl', city: 'Vancouver', province: 'BC', pin: 'V6C 0C3' }
+];
+let acItems = [];
+async function fetchSuggestions(q) {
+  if (PROTOTYPE) return MOCK_ADDRESSES;
+  const qs = new URLSearchParams({ query: q, step: 'destination', selected_partner_country: state.country });
+  const r = await fetch(`${DATA.routes.autocomplete}?${qs}`, { headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' } });
+  if (!r.ok) throw new Error('autocomplete');
+  return (await r.json()).suggestions ?? [];
+}
+function closeAc() { acList.hidden = true; acList.innerHTML = ''; street.setAttribute('aria-expanded', 'false'); }
+function pickAddress(s) {
+  street.value = s.street_number_name || '';
+  $('#a-city').value = s.city || '';
+  $('#a-prov').value = s.province || '';
+  $('#a-postal').value = (s.pin || '').toUpperCase();
+  ['#a-street', '#a-city', '#a-prov', '#a-postal'].forEach((sel) => { const f = $(sel).closest('.field'); if (f.classList.contains('is-invalid')) setFieldError(f, checkField(f)); });
+  syncFloats(); closeAc(); street.focus(); saveDraft();
+}
+street.addEventListener('input', debounce(async () => {
+  const q = street.value.trim();
+  if (q.length < 3) return closeAc();
+  try { acItems = await fetchSuggestions(q); } catch (e) { acItems = []; }
+  if (!acItems.length) return closeAc();
+  acList.innerHTML = acItems.map((s, i) => `<li role="option"><button type="button" data-ac="${i}">${esc(s.label)}</button></li>`).join('');
+  acList.hidden = false; street.setAttribute('aria-expanded', 'true');
+}, 300));
+street.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !acList.hidden) { e.preventDefault(); $('button', acList)?.focus(); } if (e.key === 'Escape') closeAc(); });
+acList.addEventListener('click', (e) => { const b = e.target.closest('[data-ac]'); if (b) pickAddress(acItems[+b.dataset.ac]); });
+acList.addEventListener('keydown', (e) => {
+  const btns = $$('button', acList), i = btns.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); btns[Math.min(i + 1, btns.length - 1)]?.focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? street.focus() : btns[i - 1].focus(); }
+  if (e.key === 'Escape') { closeAc(); street.focus(); }
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.ac')) closeAc(); });
+
+/* ── draft (this tab only; never IDs or files) ───────────────────────── */
+let skipSave = false;
+const saveDraft = debounce(() => {
+  if (skipSave) return;
+  try {
+    const values = {};
+    $$('.step input, .step select, .step textarea').forEach((c) => {
+      if (c.type === 'file' || c.type === 'hidden' || c.hasAttribute('data-no-draft') || ['plan_choice', 'journey_choice', 'country_choice', 'bmo_service_radio'].includes(c.name)) return;
+      const key = c.type === 'radio' ? `${c.closest('.step').dataset.step}|${c.name}` : c.id;
+      if (!key) return;
+      if (c.type === 'radio') { if (c.checked) values[key] = c.value; }
+      else if (c.type === 'checkbox') values[key] = c.checked;
+      else values[key] = c.value;
+    });
+    $$('[data-cc]').forEach((cc) => { values[`touched|${cc.id}`] = cc.dataset.touched || ''; });
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mode, state, reached: [...reached], values }));
+  } catch (e) { /* storage blocked: the form still works */ }
+}, 350);
+
+function restoreDraft() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || d.mode !== mode) return false;
+  Object.assign(state, d.state || {});
+  reached = new Set(d.reached || ['service']);
+  Object.entries(d.values || {}).forEach(([k, v]) => {
+    if (k.startsWith('touched|')) { const cc = document.getElementById(k.slice(8)); if (cc && v) cc.dataset.touched = v; return; }
+    if (k.includes('|')) {
+      const [step, name] = k.split('|');
+      const r = $$(`[name="${name}"]`, sections[step] || document).find((x) => x.value === v);
+      if (r) r.checked = true;
+      return;
+    }
+    const el = document.getElementById(k);
+    if (!el) return;
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+  });
+  $$('[data-phone-local]').forEach((i) => composePhone(i.dataset.phoneLocal));
+  return true;
+}
+
+function startOver() {
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  location.href = location.pathname + (mode === 'all' ? '?journeys=all' : '');
+}
+
+/* ── mobile step list ────────────────────────────────────────────────── */
+const mToggle = $('[data-mprog-toggle]'), mList = $('#mprog-list');
+function closeStepList() { mList.hidden = true; mToggle.setAttribute('aria-expanded', 'false'); }
+mToggle.addEventListener('click', () => {
+  const open = mList.hidden;
+  mList.hidden = !open; mToggle.setAttribute('aria-expanded', String(open));
+});
+
+/* ── events ──────────────────────────────────────────────────────────── */
+sections.service.addEventListener('change', onServiceChange);
+/* errors clear as they are fixed, and the status line counts down with them */
+function refreshStatus() {
+  if (!statusEl.textContent || statusEl.classList.contains('is-info')) return;
+  const sec = sections[state.step];
+  const n = $$('.field.is-invalid:not([data-upload])', sec).filter((f) => !f.closest('[data-show-if][hidden]')).length;
+  const meter = $('[data-meter]', sec);
+  const over = meter && meterTotal(meter.dataset.meter) > limits.total;
+  if (!n && !over) setStatus('');
+  else if (n) setStatus(`${n} answer${n > 1 ? 's' : ''} need${n > 1 ? '' : 's'} attention`);
+}
+document.addEventListener('change', (e) => {
+  if (e.target.closest('[data-step="service"]')) return;
+  const ff = e.target.closest('.field.float'); if (ff) syncFloat(ff);
+  syncChecked();
+  applyConditions();
+  const field = e.target.closest('.field');
+  if (field && field.classList.contains('is-invalid') && !field.hasAttribute('data-upload')) setFieldError(field, checkField(field));
+  $$('.field.is-invalid', sections[state.step]).forEach((f) => { if (f.closest('[data-show-if][hidden]')) setFieldError(f, ''); });
+  refreshStatus();
+  saveDraft();
+});
+document.addEventListener('input', (e) => {
+  const ff = e.target.closest('.field.float'); if (ff) syncFloat(ff);
+  const field = e.target.closest('.field');
+  if (field && field.classList.contains('is-invalid') && !field.hasAttribute('data-upload') && !checkField(field)) setFieldError(field, '');
+  refreshStatus();
+  saveDraft();
+});
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-goto]');
+  if (go && !go.disabled) { e.preventDefault(); showStep(go.dataset.goto); return; }
+  const det = e.target.closest('[data-plan-details]');
+  if (det) { openPlan(det.dataset.planDetails, !det.hasAttribute('data-no-select') && !planByKey(det.dataset.planDetails)?.banking); return; }
+  const tab = e.target.closest('[data-duration]');
+  if (tab) { state.duration = tab.dataset.duration; renderPlans(); reflectServiceInputs(); return; }
+  if (e.target.closest('[data-open-help]')) { $('#help-dialog').showModal(); return; }
+  if (e.target.closest('[data-start-over]')) { startOver(); }
+});
+btnNext.addEventListener('click', next);
+btnBack.addEventListener('click', back);
+/* Enter in a text field moves on instead of submitting a half-filled form */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const t = e.target;
+  if (t.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="file"])') && t.closest('.step') && !t.closest('.ac')) { e.preventDefault(); next(); }
+});
+$$('form').forEach((f) => f.addEventListener('submit', (e) => { if (PROTOTYPE) e.preventDefault(); }));
+
+const protoSel = $('#proto-journeys');
+protoSel.value = mode;
+protoSel.addEventListener('change', () => {
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  location.href = location.pathname + (protoSel.value === 'all' ? '?journeys=all' : '');
+});
+
+/* ── demo hooks for screenshots: ?fill=1&step=<id>&service=<type>&journey=<code> ── */
+function demoFill() {
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const radio = (step, name, v) => { const r = $$(`[name="${name}"]`, sections[step]).find((x) => x.value === v); if (r) r.checked = true; };
+  const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  set('b-first', 'Aarav'); set('b-last', 'Sharma'); set('b-email', 'aarav.sharma@example.com'); set('b-country', 'India'); set('b-phone-local', '98765 43210');
+  radio('about-bank', 'is_14_or_older', 'Yes'); radio('about-bank', 'applying_for_self', 'Yes');
+  set('g-arrival', inDays(120)); set('g-school', 'University of Toronto'); radio('move-gic', 'has_admission_letter', 'Yes'); set('g-prov', 'Ontario'); set('g-city', 'Toronto');
+  radio('move-cheq', 'immigration_status', 'Student'); radio('move-cheq', 'already_in_canada', 'No'); set('c-arrival', inDays(120)); set('c-prov', 'Ontario'); set('c-city', 'Toronto'); radio('move-cheq', 'has_visa_document', 'Yes'); radio('move-cheq', 'can_remit_500', 'Yes');
+  radio('docs-bank', 'has_valid_passport', 'Yes'); set('d-pan', 'ABCDE1234F'); radio('docs-bank', 'existing_bmo_relationship', 'No');
+  set('k-name', 'Aarav Sharma'); set('k-dob', '2005-04-12'); set('k-nat', 'India'); set('k-email', 'aarav.sharma@example.com'); set('k-country', 'India'); set('k-phone-local', '98765 43210'); set('k-passport', 'Z1234567'); set('k-arrival', inDays(120));
+  radio('sim-setup', 'sim_type', 'Physical SIM'); radio('sim-setup', 'preferred_activation', 'On arrival');
+  $$('[data-phone-local]').forEach((i) => composePhone(i.dataset.phoneLocal));
+}
+
+/* ── boot ────────────────────────────────────────────────────────────── */
+const restored = !params.has('step') && restoreDraft();
+if (params.get('journey')) state.journey = params.get('journey');
+if (params.get('service')) state.service = params.get('service');
+renderService();
+if (params.get('plan') && planByKey(params.get('plan'))) { state.plan = params.get('plan'); renderBankBlock(); reflectServiceInputs(); }
+applyFlow();
+if (params.get('fill')) demoFill();
+syncChecked();
+syncFloats();
+applyConditions();
+updateMeters();
+addEventListener('resize', debounce(fitLabels, 120));
+if (document.fonts) document.fonts.ready.then(fitLabels);
+let startStep = 'service';
+if (params.get('step') && flow().includes(params.get('step'))) {
+  startStep = params.get('step');
+  flow().slice(0, flow().indexOf(startStep) + 1).forEach((s) => reached.add(s));
+} else if (restored && flow().includes(state.step)) startStep = state.step;
+showStep(startStep, { focus: false });
+})();
+</script>
+</body>
+</html>

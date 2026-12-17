@@ -148,6 +148,27 @@ fieldset.field>.hint{margin-top:8px}
 
 /* finish */
 .done .btn-primary{margin-top:6px}
+
+/* step tracker: one pill bar with three segments, every step named at every width
+   (client, 17 Dec: the phone bar showed lone ticks in empty space). Overrides v4's 5-6 step rules. */
+.tracker .stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible}
+.tracker .stepper .st{flex:none;min-width:0}
+.tracker .stepper .st .st-title{display:inline}
+.tracker .stepper .st .st-btn{justify-content:center;gap:9px;padding:0 12px}
+.tracker .stepper .st.is-done .st-btn{color:#fff}
+@media (max-width:1023px){
+  .tracker .stepper .st .st-btn{height:40px;gap:7px;padding:0 8px;font-size:13px}
+  .tracker .stepper .st-num{width:24px;height:24px;font-size:11.5px}
+  .tracker .stepper .st-num .i{width:12px;height:12px}
+}
+/* phones: segments sized to their names, the spare space shared out evenly */
+@media (max-width:479px){.tracker .stepper{grid-template-columns:repeat(3,auto);justify-content:stretch}}
+@media (max-width:379px){
+  .tracker .stepper{gap:2px;padding:4px}
+  .tracker .stepper .st .st-btn{gap:5px;padding:0 6px;font-size:12px}
+  .tracker .stepper .st-num{width:20px;height:20px;font-size:10.5px}
+  .tracker .stepper .st-num .i{width:11px;height:11px}
+}
 """
 
 
@@ -405,3 +426,103 @@ write("v5/index.html", '<!doctype html><meta charset="utf-8"><title>v5</title><m
 # The root link shows the partner form (v4), a different form; v5 lives under /v5/ only.
 shutil.copy(ROOT / "v4" / "index.html", ROOT / "index.html")
 print("root index.html = v4 (partner form)")
+
+
+# ═══════════════ aether-lead-magnet site (client, 17 Dec 2026) ═══════════════
+#   /           the partner form (5 steps), blue, with Aether Connect | BMO logos added to the top bar
+#   /apple/     the same form, Apple style (v2), logos added
+#   /v2/        the V5 request (3 steps), blue          /v2/apple/  the V5 request, Apple style
+# The partner pages are v4 / v2 with ONLY the logos and the option switch added (client: "nothing else").
+SITE = ROOT / "sites" / "aether-lead-magnet"
+
+PARTNER_BLUE_CSS = """
+/* ── Aether Connect | BMO logos in the top bar (client, 17 Dec 2026) ── */
+.cobrand{display:flex;align-items:center;gap:12px;flex:none;margin-left:auto}
+.cobrand img{display:block;width:auto;flex:none}
+.cobrand .logo-ac{height:32px}
+.cobrand .logo-bmo{height:26px}
+.cobrand-sep{flex:none;width:1px;height:24px;background:rgba(255,255,255,.32)}
+.nav-help{margin-left:8px}
+@media (max-width:767px){.cobrand .logo-ac{height:28px}.cobrand .logo-bmo{height:23px}.cobrand-sep{height:22px}}
+@media (max-width:639px){
+  .nav-in{flex-wrap:wrap;row-gap:14px}
+  .nav-help{margin-left:0}
+  .cobrand{order:3;width:100%;margin-left:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+}
+.proto-opts{display:inline-flex;align-items:center;gap:4px}
+.proto-opts a{padding:3px 10px;border-radius:99px;color:rgba(255,255,255,.85);text-decoration:none}
+.proto-opts a:hover{background:rgba(255,255,255,.1)}
+.proto-opts a[aria-current]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+"""
+
+PARTNER_APPLE_CSS = """
+/* ── Aether Connect | BMO logos in the top bar (client, 17 Dec 2026) ── */
+.cobrand{display:flex;align-items:center;gap:11px;flex:none;margin-left:auto;margin-right:18px}
+.cobrand img{display:block;width:auto;flex:none}
+.cobrand .logo-ac{height:26px}
+.cobrand .logo-bmo{height:21px}
+.cobrand-sep{flex:none;width:1px;height:20px;background:var(--line)}
+.cobrand-m{display:none}
+@media (max-width:639px){
+  .nav .cobrand{display:none}
+  .cobrand-m{display:block;border-bottom:1px solid var(--hair)}
+  .cobrand-m .cobrand{max-width:1088px;margin:0 auto;padding:10px var(--gutter)}
+}
+.proto-opts{display:inline-flex;align-items:center;gap:4px}
+.proto-opts a{padding:2px 10px;border-radius:99px;color:var(--action);text-decoration:none}
+.proto-opts a:hover{background:#fff}
+.proto-opts a[aria-current]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+"""
+
+
+def cobrand(assets, white):
+    sfx = "-white" if white else ""
+    return (f'<div class="cobrand" role="group" aria-label="Aether Connect and BMO">'
+            f'<img class="logo-ac" src="{assets}aether-connect-logo{sfx}.svg" alt="Aether Connect" width="83" height="32">'
+            f'<span class="cobrand-sep" aria-hidden="true"></span>'
+            f'<img class="logo-bmo" src="{assets}bmo-logo{sfx}.svg" alt="BMO" width="73" height="26"></div>')
+
+
+def partner(src, design, blue_href, apple_href, assets):
+    s = (ROOT / src / "index.html").read_text(encoding="utf-8")
+    def sub(old, new):
+        nonlocal s
+        assert s.count(old) == 1, (src, old)
+        s = s.replace(old, new)
+    sub("</style>", (PARTNER_BLUE_CSS if design == "blue" else PARTNER_APPLE_CSS) + "</style>")
+    b = ' aria-current="page"' if design == "blue" else ""
+    a = ' aria-current="page"' if design == "apple" else ""
+    sub("<span><b>Design prototype</b> · nothing is sent</span>",
+        f'<span><b>Design prototype</b> · nothing is sent</span>\n  <span class="proto-opts">Option: <a href="{blue_href}"{b}>1 · Blue</a><a href="{apple_href}"{a}>2 · Apple style</a></span>')
+    if design == "blue":
+        sub('    <button type="button" class="nav-help" data-open-help>',
+            f'    {cobrand(assets, True)}\n    <button type="button" class="nav-help" data-open-help>')
+    else:
+        sub('    <button type="button" class="nav-link" data-open-help>Help</button>',
+            f'    {cobrand(assets, False)}\n    <button type="button" class="nav-link" data-open-help>Help</button>')
+        bar = '  <div class="nav-progress" aria-hidden="true"><i data-pct-bar></i></div>\n</header>'
+        sub(bar, f'{bar}\n<div class="cobrand-m">{cobrand(assets, False)}</div>')
+    s = s.replace('src="assets/', f'src="{assets}').replace('href="assets/', f'href="{assets}')
+    return s
+
+
+def site_write(rel, html):
+    out = SITE / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print("wrote sites/aether-lead-magnet/" + rel, len(html))
+
+
+if SITE.exists():
+    for p in SITE.iterdir():
+        if p.name != ".vercel":
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
+SITE.mkdir(parents=True, exist_ok=True)
+shutil.copytree(ROOT / "assets", SITE / "assets")
+site_write("index.html", partner("v4", "blue", "./", "apple/", "assets/"))
+site_write("apple/index.html", partner("v2", "apple", "../", "./", "../assets/"))
+site_write("v2/index.html", build_blue("./", "apple/", "../assets/"))
+site_write("v2/apple/index.html", build_apple("../", "./", "../../assets/"))
+# /v2 → /v2/ so the relative links and assets resolve
+(SITE / "vercel.json").write_text('{\n  "trailingSlash": true\n}\n', encoding="utf-8")
+print("wrote sites/aether-lead-magnet/vercel.json")

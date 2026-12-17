@@ -3,6 +3,12 @@
 A redesign of the partner portal's pre-arrival application (`partner.aelixar.com/{code}`), plus, in `v5/`, the client's separate Aether Connect + BMO request form (V5) in the same two designs.
 
 ## Links
+**The client links (17 Dec 2026): `sites/aether-lead-magnet/`, for https://aether-lead-magnet.vercel.app**
+- `/`: the partner form (5 steps), blue, with the Aether Connect | BMO logos added to the top bar. `/apple/`: the same form, Apple style.
+- `/v2/`: the V5 request (3 steps), blue. `/v2/apple/`: the same, Apple style.
+- The strip at the top of each page switches between the blue and Apple-style versions.
+- Built by `tools/v5build/build.py` (the partner pages are v4 / v2 with only the logos and the switch added). Deploy from that folder: `cd sites/aether-lead-magnet && npx vercel --global-config C:/Users/krish/.vercel-umm --scope krishna-probot deploy --prod --yes`.
+
 **v5, the Aether Connect + BMO request form (the client's V5 content), in two designs (17 Dec 2026):**
 - **Option 1, blue:** https://aelixar-partner-prearrival-form.vercel.app/v5/blue/
 - **Option 2, Apple style:** https://aelixar-partner-prearrival-form.vercel.app/v5/apple/
@@ -22,6 +28,7 @@ v2–v4 keep every field name, form action and hidden input of the live page. v5
 ## Folders
 - `index.html`, `assets/`: the partner form's latest version (a copy of `v4/`), served at the root link. `assets/` also holds the Aether Connect and BMO logos for v5.
 - `v5/blue/`, `v5/apple/`: the two v5 options. `v5/` opens option 1.
+- `sites/aether-lead-magnet/`: the two client links (see above), generated; don't edit by hand.
 - `v2/`, `v3/`, `v4/`: one copy per version. Each version's link keeps showing that design after later changes (v2 got one client fix on 17 Dec 2026: the "via Aether Connect Digital" line now shows on phones).
 
 ## Deploying
