@@ -25,24 +25,26 @@ The data contract is unchanged. Every field `name`, form `action`, method, `enct
 | The phone header overlapped its own "Menu" button; the step list was hidden on phones. | A sticky step header on phones, with a tappable "All steps" list and the action bar fixed to the bottom. |
 | Off-brand: #0066cc, Segoe UI, a red border on the selected journey (reads as an error). | Aelixar logo colours only (navy #1362A6 for actions), the real logo mark, and a quiet Apple-style look (below). |
 
-**Visual system: v3, "glass card on colour" (15 Dec 2026).** The latest version, chosen by the user after v2 felt too plain.
-- **Background:** a slow, living glow in the logo colours (navy, blue, light blue, cyan, aqua) with a fine grain.
-- **The form** sits in a white card. A tracker of rounded tabs above it shows the steps: done steps get an aqua tick, and the current one is white.
+**Visual system: v4 = v3 "glass card on colour" (15 Dec 2026) + the client's first feedback (17 Dec 2026).** The latest version.
+- **Background:** a slow, living glow in the logo blues (navy, blue, light blue) with a fine grain. v4 dropped cyan and aqua from the glow and the gradients because the client found v3 greenish.
+- **The form** sits in a white card. A tracker of rounded tabs above it shows the steps: done steps get a white disc with a blue tick, and the current one is a white pill. On phones and tablets the current pill hugs its content from the left and the other step numbers share the rest of the bar (client feedback: the v3 pill was too wide with its content centred).
 - **Fields:** 58 px tall and lightly filled, with the label inside. It sits in the middle while the field is empty and floats up once there is a value. A gradient tick appears when a typed answer is complete and valid.
 - **Yes/No answers and statuses** use a sliding switch. The chosen side gets a white thumb that springs across.
-- **Choice and plan cards:** the chosen one gets a navy-to-aqua gradient border and a gradient tick.
+- **Choice and plan cards:** the chosen one gets a navy-to-light-blue gradient border and a gradient tick.
 - **Selection chips** at the top of each step show destination, journey, plan and service. On phones they sit in one swipeable row.
 - **Documents:** a row each, with a format line and an Upload button. The icon turns into a tick once a file is added.
 - **Buttons:** a navy gradient for the main action, with an arrow that nudges on hover.
 - **Submit:** an animated tick and a short burst of confetti in the logo colours.
 - **Motion:** everything rests under `prefers-reduced-motion`.
 - **Type:** Plus Jakarta Sans (Google Fonts).
+- **Footer:** centred at every width (client feedback).
 
 **Earlier versions:**
 - **v1:** "AI-ish" cards and icon tiles.
-- **v2:** Apple-style white. Frozen in `v2/`.
+- **v2:** Apple-style white, in `v2/`. On 17 Dec 2026 the phone top bar got the "via Aether Connect Digital" line under the title, as v3 has (client feedback); it was hidden on phones before.
+- **v3:** the first "glass card on colour", frozen in `v3/` (with the cyan/aqua glow).
 
-The field names and logic are the same in all three.
+The field names and logic are the same in every version.
 
 Answers are kept in `sessionStorage` for the open tab only, so a refresh doesn't lose them. PAN, passport number, SIM number and files are never stored. The draft is cleared on submit, and "Start over" is in Help. Agencies fill this form for many applicants on one computer, so nothing is kept in `localStorage`.
 
