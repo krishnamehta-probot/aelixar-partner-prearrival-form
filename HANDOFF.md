@@ -1,15 +1,67 @@
 # Partner pre-arrival form: redesign hand-off
 
 **Live page:** `https://partner.aelixar.com/08YNVEKGR3` (Laravel + Bootstrap 5, partner "Aether Connect Digital")
-**Prototype:** `index.html` in this folder. Open it in Chrome. It runs locally and sends nothing.
-**Demo of the other journeys:** add `?journeys=all` to the URL, or use the switch in the dark strip at the top.
-**Before/after images:** `preview/`.
-
-The data contract is unchanged. Every field `name`, form `action`, method, `enctype` and hidden input matches the live page, so the server-side validation and storage don't change. The visual layer and the step logic are new.
+**Latest prototype (v5):** two options with the client's V5 content: `v5/blue/` and `v5/apple/` (the root `index.html` is the blue one). Section 0 below.
+**Earlier versions (v2–v4):** the live partner form's content and fields, in `v2/`, `v3/`, `v4/`. Sections 1–6 below.
+Every prototype runs locally and sends nothing. **Before/after images:** `preview/` (v2).
 
 ---
 
-## 1. What changed for the applicant
+## 0. v5 (17 Dec 2026): the client's V5 content, in two designs
+
+The client sent `Aether_Connect_BMO_Onboarding_V5.html`, a 3-step Aether Connect + BMO request form. On the user's instruction, v5 uses its content word for word in both of our designs:
+- **Option 1, blue:** `v5/blue/`, the glass-card-on-colour system (v4 look). The hero sits beside the form on wide screens and above it on phones.
+- **Option 2, Apple style:** `v5/apple/`, the white Apple-style system (v2 look). The hero is a large headline above the form; the guidance note sits in the sidebar on desktop.
+
+Both are built by `tools/v5build/build.py` from the same pieces (`steps.html` + `app.js` + each design's CSS; edit those, then run the script), so their questions, rules and messages are identical.
+
+**The flow:**
+1. **About you:** banking product (BMO Chequing Account, Student GIC, Chequing + GIC), name, email, mobile with country code, country, planned status, and the two eligibility questions.
+2. **Your arrival:** arrival date (within 12 months), province, city, then the questions that depend on the answers so far:
+   - school and admission letter for international students
+   - employer for workers
+   - initial funds for any chequing choice
+   - and passport and BMO history for everyone
+3. **Review:** three summary groups with Edit, the Aether Connect privacy consent and the BMO acknowledgement, then "Finish preview".
+
+V5's rules and messages are kept: the under-14 / not-for-yourself stop, "Student GIC is for international students", the 12-month arrival window and the two required consents. "Save draft on this device" is opt-in, stored in `localStorage` for 7 days (key `aelixar-prearrival-v5-draft`), with "Delete saved draft".
+
+**v5 no longer matches the live partner form.** There are no PAN or passport numbers and no document uploads; V5 says verification happens later. Field names reuse the live names where the question is the same:
+
+| Question | `name` | Values | Compared with the live form |
+|---|---|---|---|
+| Banking product | `bmo_service_radio` | `chequing_account`, `student_gic`, `chequing_and_gic` | **new value** `chequing_and_gic` |
+| First / last name | `first_name`, `last_name` | text | same |
+| Email address | `email` | text | same |
+| Mobile number with country code | `phone_number` | one field, e.g. "+91 98765 43210" | same name; the code is typed, not picked |
+| Country of residence | `current_country` | V5's 14 options | **new list** (live: India, Nepal) |
+| Planned status in Canada | `immigration_status` | `Student`, `Work Permit`, `Permanent Resident`, `Other` | asked of everyone now; **new value** `Other` |
+| At least 14 / applying for yourself | `is_14_or_older`, `applying_for_self` | Yes / No | same |
+| Expected arrival date | `expected_arrival` | date, today to +12 months | same name |
+| Province or territory | `province_territory` | 13 names | same |
+| City | `city_in_canada` | text | same |
+| School (students) | `canadian_institution` | text | same |
+| Admission letter (students) | `has_admission_letter` | Yes / No / In progress | **new value** `In progress` |
+| Employer (workers) | `employer_in_canada` | text | **new field** |
+| Valid passport | `has_valid_passport` | Yes / No | same |
+| Banked with BMO before | `existing_bmo_relationship` | No / Yes | same |
+| Initial funds (chequing) | `initial_funds` | Yes / No / Guidance | **new field** (replaces `can_remit_500`) |
+| Privacy consent | `consent` | Confirmed | same name, **new wording** |
+| BMO acknowledgement | `bmo_acknowledgement` | Confirmed | **new field** |
+
+Not in v5: `pan_number`, every file upload, `already_in_canada`, `landed_arrival_date`, `has_visa_document`, `can_remit_500`, `branch_name`, `partner_referral_code`, the plan and journey choice and the telecom journeys.
+
+**Where v5 differs from the V5 file (for the client to confirm):**
+- The top bar keeps the Aelixar mark and "Pre-arrival application / via Aether Connect Digital". V5 shows the Aether Connect and BMO logos instead.
+- Required questions are not starred; optional ones say "(optional)", where V5 uses red asterisks.
+- The step names in the tracker ("About you", "Your arrival", "Review") are ours; V5 shows only "STEP 01 OF 03". The count reads "Step 1 of 3", and the tag "Canada newcomer services" is in normal case.
+- V5's three floating tags ("Plans for your arrival", "Banking guidance", "Made for newcomers") are hidden in V5 itself, so they are left out.
+- Yes/No questions are switches (blue) or tiles (Apple) instead of drop-downs. The answers are the same.
+- The Help panel (Anjan Banerji, upload rules) is gone. Support is V5's care@aetherconnect.ai link in the top bar and footer.
+
+---
+
+## 1. v2–v4: what changed for the applicant (live partner form content)
 
 | Before | After |
 |---|---|

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36.8 0.225 71.85 62.224" width="1024" height="886.811">
+  <title>Aelixar mark</title>
+  <g id="mark">
+    <path id="navy" fill="#1362A6" stroke="#1362A6" stroke-width="0.12" stroke-linejoin="round" d="M72.725 0.225 L60.750 20.966 L84.700 20.966 Z"/>
+    <path id="blue" fill="#237FC2" stroke="#237FC2" stroke-width="0.12" stroke-linejoin="round" d="M60.750 20.966 L84.700 20.966 L72.725 41.708 Z"/>
+    <path id="lightblue" fill="#479DD6" stroke="#479DD6" stroke-width="0.12" stroke-linejoin="round" d="M84.700 20.966 L72.725 41.708 L96.675 41.708 Z"/>
+    <path id="greylight" fill="#A6BFC3" stroke="#A6BFC3" stroke-width="0.12" stroke-linejoin="round" d="M48.775 41.708 L36.800 62.449 L60.750 62.449 Z"/>
+    <path id="greydark" fill="#7D989F" stroke="#7D989F" stroke-width="0.12" stroke-linejoin="round" d="M48.775 41.708 L72.725 41.708 L60.750 62.449 Z"/>
+    <path id="cyan" fill="#21C0DE" stroke="#21C0DE" stroke-width="0.12" stroke-linejoin="round" d="M72.725 41.708 L96.675 41.708 L84.700 62.449 Z"/>
+    <path id="aqua" fill="#5EE0E1" stroke="#5EE0E1" stroke-width="0.12" stroke-linejoin="round" d="M96.675 41.708 L84.700 62.449 L108.650 62.449 Z"/>
+  </g>
+</svg>

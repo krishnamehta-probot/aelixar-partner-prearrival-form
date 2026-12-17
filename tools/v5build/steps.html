@@ -1,0 +1,180 @@
+      <!-- The three steps hold the V5 content ("Aether_Connect_BMO_Onboarding_V5.html") word for word.
+           Field names reuse the live partner form's names where the question is the same; new ones are listed in HANDOFF.md. -->
+      <form id="application" novalidate><!-- BLADE: method, action and @csrf once this is wired to a backend -->
+
+        <!-- STEP 1 · ABOUT YOU -->
+        <section class="step" data-step="about" aria-labelledby="h-about">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-about" tabindex="-1">First, a little about you.</h2>
+            <p class="lede">Just the essentials to help our team connect with you.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <fieldset class="field" data-required>
+                <legend class="label">Banking product</legend>
+                <div class="choices cols-3">
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="chequing_account" checked><span class="choice-body"><span class="choice-title">BMO Chequing Account</span></span></label>
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="student_gic"><span class="choice-body"><span class="choice-title">Student GIC</span></span></label>
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="chequing_and_gic"><span class="choice-body"><span class="choice-title">Chequing + GIC</span></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="block">
+              <div class="grid">
+                <div class="field">
+                  <label class="label" for="f-first">First name</label>
+                  <input class="control" id="f-first" name="first_name" type="text" autocomplete="given-name" placeholder="As on your passport" required data-msg="Please enter your first name.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-last">Last name</label>
+                  <input class="control" id="f-last" name="last_name" type="text" autocomplete="family-name" placeholder="As on your passport" required data-msg="Please enter your last name.">
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="f-email">Email address</label>
+                  <input class="control" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required data-msg="Enter a valid email address.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-phone">Mobile number with country code</label>
+                  <input class="control" id="f-phone" name="phone_number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required data-phone data-msg="Include a valid international phone number.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-country">Country of residence</label>
+                  <select class="control" id="f-country" name="current_country" required data-msg="Select your country.">
+                    <option value="">Select country</option>
+                    <option>India</option><option>Philippines</option><option>Pakistan</option><option>Vietnam</option><option>China</option><option>Colombia</option><option>Costa Rica</option><option>Morocco</option><option>Peru</option><option>Senegal</option><option>Trinidad and Tobago</option><option>Antigua and Barbuda</option><option>Saint Vincent and the Grenadines</option><option>Other country</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="f-status">Your planned status in Canada</label>
+                  <select class="control" id="f-status" name="immigration_status" required data-msg="Please select your status.">
+                    <option value="">Select your situation</option>
+                    <option value="Student">International student</option>
+                    <option value="Work Permit">Worker / work permit holder</option>
+                    <option value="Permanent Resident">Permanent resident</option>
+                    <option value="Other">Other / not yet sure</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-quiet>
+                  <legend class="label">Are you at least 14 years old?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="is_14_or_older" value="Yes"><span>Yes</span></label><label><input type="radio" name="is_14_or_older" value="No"><span>No</span></label></div>
+                </fieldset>
+                <fieldset class="field span-2" data-required data-quiet>
+                  <legend class="label">Are you applying for yourself?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="applying_for_self" value="Yes"><span>Yes</span></label><label><input type="radio" name="applying_for_self" value="No"><span>No</span></label></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 · YOUR ARRIVAL -->
+        <section class="step" data-step="arrival" aria-labelledby="h-arrival">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-arrival" tabindex="-1">Tell us about your arrival.</h2>
+            <p class="lede">A few details about your move will help us guide you to the right next step.</p>
+          </header>
+          <div class="panel">
+            <div class="grid">
+              <div class="field">
+                <label class="label" for="f-arrival">Expected arrival date</label>
+                <input class="control" id="f-arrival" name="expected_arrival" type="date" required data-msg="Choose an arrival date.">
+              </div>
+              <div class="field">
+                <label class="label" for="f-province">Canadian province or territory</label>
+                <select class="control" id="f-province" name="province_territory" required data-msg="Select your province.">
+                  <option value="">Select province</option>
+                  <option>Alberta</option><option>British Columbia</option><option>Manitoba</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Northwest Territories</option><option>Nova Scotia</option><option>Nunavut</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Yukon</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="f-city">Where will you live or study? (city) <span class="opt">(optional)</span></label>
+                <input class="control" id="f-city" name="city_in_canada" type="text" autocomplete="address-level2" placeholder="e.g. Toronto, Vancouver, Montreal">
+              </div>
+              <!-- international students -->
+              <div class="field span-2" data-show-if="immigration_status=Student">
+                <label class="label" for="f-school">Canadian school or institution</label>
+                <input class="control" id="f-school" name="canadian_institution" type="text" autocomplete="organization" placeholder="Enter your institution" required data-msg="Enter your institution.">
+              </div>
+              <fieldset class="field span-2" data-show-if="immigration_status=Student">
+                <legend class="label">Do you have an admission letter? <span class="opt">(optional)</span></legend>
+                <div class="seg seg--wrap"><label><input type="radio" name="has_admission_letter" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_admission_letter" value="No"><span>No</span></label><label><input type="radio" name="has_admission_letter" value="In progress"><span>In progress</span></label></div>
+              </fieldset>
+              <!-- workers -->
+              <div class="field span-2" data-show-if="immigration_status=Work Permit">
+                <label class="label" for="f-employer">Employer in Canada (optional)</label>
+                <input class="control" id="f-employer" name="employer_in_canada" type="text" autocomplete="organization" placeholder="Your employer name">
+              </div>
+              <fieldset class="field span-2" data-required data-msg="Select an answer.">
+                <legend class="label">Do you hold a valid passport?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="has_valid_passport" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_valid_passport" value="No"><span>No</span></label></div>
+              </fieldset>
+              <fieldset class="field span-2" data-required data-msg="Select an answer.">
+                <legend class="label">Have you banked with BMO before?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="existing_bmo_relationship" value="No"><span>No</span></label><label><input type="radio" name="existing_bmo_relationship" value="Yes"><span>Yes</span></label></div>
+              </fieldset>
+              <!-- chequing and chequing + GIC -->
+              <fieldset class="field span-2" data-show-if="bmo_service_radio=chequing_account|chequing_and_gic">
+                <legend class="label">Can you arrange the required initial funds from an eligible country? <span class="opt">(optional)</span></legend>
+                <div class="seg seg--wrap"><label><input type="radio" name="initial_funds" value="Yes"><span>Yes</span></label><label><input type="radio" name="initial_funds" value="No"><span>No</span></label><label><input type="radio" name="initial_funds" value="Guidance"><span>I'd like guidance</span></label></div>
+                <p class="hint">The banking team will explain any applicable transfer or funding requirements.</p>
+              </fieldset>
+            </div>
+            <div class="soft-note"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>No passport numbers, PAN details, bank credentials or identity-document uploads are needed for this initial request. Secure verification can happen later through an approved process.</span></div>
+          </div>
+        </section>
+
+        <!-- STEP 3 · REVIEW -->
+        <section class="step" data-step="review" aria-labelledby="h-review">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-review" tabindex="-1">You're almost there.</h2>
+            <p class="lede">Review your information and let us know you're happy to be contacted.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="summary" id="review-summary"></div>
+            </div>
+            <div class="block">
+              <div class="checks-stack">
+                <div class="field" data-quiet>
+                  <label class="check"><input type="checkbox" name="consent" value="Confirmed" required><span>I consent to Aether Connect contacting me about this request and processing the details I provide as described in its <a href="https://aetherconnect.ai/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+                </div>
+                <div class="field" data-quiet>
+                  <label class="check"><input type="checkbox" name="bmo_acknowledgement" value="Confirmed" required><span>I understand that BMO provides the banking products, makes final eligibility and approval decisions, and may request further identity verification.</span></label>
+                </div>
+              </div>
+              <div class="soft-note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Prototype preview only. This form does not connect to your CRM or transmit your information.</span></div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <!-- FINISH -->
+      <section class="step" data-step="done" aria-labelledby="h-done">
+        <div class="done">
+          {{DONE_MARK}}
+          <h2 class="step-title" id="h-done" tabindex="-1">The new journey is ready.</h2>
+          <p class="lede">You've reached the end of the interactive customer application prototype.</p>
+          <div class="note"><b>Design preview — no application submitted.</b><br>Your information has not been sent; any local draft has been cleared. Connect this experience to your existing lead API, eligibility rules, privacy consent records and secure KYC process before publishing it to customers.</div>
+          <button type="button" class="btn btn-primary" data-restart>Try the form again</button>
+        </div>
+      </section>
+
+      <div class="notice" role="alert" data-notice hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span></span></div>
+
+      <div class="draftbar" data-draftbar>
+        <label class="draft-check"><input type="checkbox" id="remember"><span>Save draft on this device (private device only)</span></label>
+        <span class="draft-status" id="saved" role="status"></span>
+        <button type="button" class="draft-del" id="clearDraft">Delete saved draft</button>
+      </div>
+
+      <div class="actions" data-actions>
+        <button type="button" class="btn btn-ghost" id="btn-back">{{BACK_ICON}}Back</button>
+        <button type="button" class="btn btn-primary" id="btn-next"><span data-next-label>Continue</span>{{NEXT_ICON}}</button>
+      </div>

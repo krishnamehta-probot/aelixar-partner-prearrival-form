@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en" data-design="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Canada journey starts here · Pre-arrival application</title>
+<meta name="description" content="A simple, customer-first experience for starting your Canadian banking journey with Aether Connect and BMO.">
+<meta name="theme-color" content="#0A2C4E">
+<link rel="icon" type="image/svg+xml" href="assets/aelixar-logo_mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<!--
+  AELIXAR · PRE-ARRIVAL APPLICATION · v5 PROTOTYPE (UMM, 17 Dec 2026)
+  Content: the client's "Aether_Connect_BMO_Onboarding_V5.html", word for word, in this design.
+  It is a 3-step request (about you, arrival, review) with no ID numbers or uploads, so it no
+  longer matches the live partner form's fields. Field names and dev notes: HANDOFF.md.
+-->
+<style>
+:root{
+  /* logo colours */
+  --navy:#1362A6; --blue:#237FC2; --lblue:#479DD6; --cyan:#21C0DE; --aqua:#5EE0E1; --slate:#7D989F; --mist:#A6BFC3;
+  /* neutrals: near-black ink (navy-tinted) and white */
+  --ink:#0B1B2B; --ink-2:#2E4255; --ink-3:#5B6E80; --ink-4:#8797A6;
+  --deep:#0A2C4E;                     /* logo navy mixed with the ink */
+  --line:#DCE5EC; --line-2:#C7D5E0;
+  --field:#F3F7FB; --field-hover:#EDF3F8; --field-line:#E0E8EF; --tint:#EAF4FB; --tint-2:#F5FAFD;
+  --grad:linear-gradient(120deg,#1362A6 0%,#237FC2 52%,#479DD6 100%);
+  --grad-btn:linear-gradient(180deg,#237FC2 0%,#1362A6 100%);
+  --focus:0 0 0 4px rgba(35,127,194,.2);
+  --error:#C8102E; --error-line:#E5484D; --error-bg:#FFF5F6;
+  --r-field:14px; --r-tile:18px; --r-card:28px;
+  --gutter:12px;
+  --font:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --spring:cubic-bezier(.3,1.35,.5,1);
+  --ease:cubic-bezier(.22,.8,.3,1);
+  --ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+@media (min-width:640px){:root{--gutter:24px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--deep);scroll-padding-top:20px;scroll-padding-bottom:120px}
+@media (min-width:768px){html{scroll-padding-bottom:24px}}
+body{margin:0;min-height:100dvh;background:transparent;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;letter-spacing:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+[hidden]{display:none !important}
+.nb{white-space:nowrap}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+.skip:focus{top:12px}
+
+/* ── living background: the logo colours drifting slowly ──────────── */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(165deg,#0A2C4E 0%,#0E4680 48%,#1362A6 100%)}
+.bg i{position:absolute;border-radius:50%;will-change:transform}
+.bg .b1{width:70vmax;height:70vmax;left:-22vmax;top:-34vmax;background:radial-gradient(circle,rgba(71,157,214,.8) 0%,rgba(71,157,214,0) 62%);animation:drift1 24s ease-in-out infinite alternate}
+.bg .b2{width:60vmax;height:60vmax;right:-26vmax;top:4vh;background:radial-gradient(circle,rgba(35,127,194,.95) 0%,rgba(35,127,194,0) 62%);animation:drift2 30s ease-in-out infinite alternate}
+.bg .b3{width:80vmax;height:80vmax;left:4vw;bottom:-52vmax;background:radial-gradient(circle,rgba(71,157,214,.6) 0%,rgba(71,157,214,0) 62%);animation:drift3 36s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift1{to{transform:translate(12vmax,8vmax) scale(1.08)}}
+@keyframes drift2{to{transform:translate(-10vmax,14vmax) scale(.94)}}
+@keyframes drift3{to{transform:translate(8vmax,-10vmax) scale(1.06)}}
+
+/* ── prototype strip (remove in production) ───────────────────────── */
+.proto{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;padding:7px 16px;background:rgba(4,16,30,.45);color:rgba(255,255,255,.72);font-size:12px;line-height:1.4;letter-spacing:0}
+.proto b{color:#fff;font-weight:700}
+.proto label{display:inline-flex;align-items:center;gap:6px}
+.proto select{height:28px;padding:0 6px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:12px}
+.proto option{color:var(--ink)}
+
+/* ── top bar on the colour ───────────────────────────────────────── */
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:calc(800px + 2 * var(--gutter));margin:0 auto;padding:18px var(--gutter) 14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;color:#fff}
+.brand-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#fff;box-shadow:0 10px 24px -10px rgba(4,16,30,.7)}
+.brand-ico img{width:26px;height:auto}
+.brand-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.brand-txt b{font-size:15.5px;font-weight:700;letter-spacing:-.015em}
+.brand-txt span{font-size:13px;color:rgba(255,255,255,.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-help{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;transition:background-color .2s}
+.nav-help:hover{background:rgba(255,255,255,.22)}
+.nav-help .i{width:18px;height:18px}
+@media (max-width:379px){.nav-help{width:44px;padding:0;justify-content:center;gap:0;font-size:0}}
+
+/* ── step tracker: rounded tabs on the colour ─────────────────────── */
+.tracker{max-width:calc(800px + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.stepper{position:relative;list-style:none;margin:0;display:flex;gap:4px;padding:5px;overflow-x:auto;scrollbar-width:none;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.stepper::-webkit-scrollbar{display:none}
+.st{flex:1 0 auto;display:flex}
+.st-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0 16px 0 9px;border:0;border-radius:99px;background:transparent;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:600;white-space:nowrap;transition:background-color .3s var(--ease),color .3s,box-shadow .3s}
+.st-num{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.st-num .i{width:14px;height:14px;stroke-width:2.8}
+.st-edit{display:none}
+.st.is-done .st-num{background:#fff;color:var(--blue)}
+.st.is-current .st-btn{background:#fff;color:var(--navy);box-shadow:0 8px 22px -10px rgba(4,16,30,.6)}
+.st.is-current .st-num{background:var(--grad);color:#fff}
+.st-btn:not(:disabled):hover{background:rgba(255,255,255,.16);color:#fff}
+.st-btn:disabled{cursor:default}
+.st.is-todo .st-btn{color:rgba(255,255,255,.62)}
+/* phone and tablet: a smaller bar; the current pill hugs its content from the left, the numbers share the rest */
+@media (max-width:1023px){
+  .stepper{padding:4px}
+  .st-btn{height:38px}
+  .st-num{width:26px;height:26px;font-size:12px}
+}
+@media (max-width:379px){.st{flex:1 1 0}.st .st-title{display:none}.st .st-btn{padding:0}}
+@media (min-width:380px) and (max-width:1023px){
+  .st{flex:1 1 0}
+  .st.is-current{flex:0 0 auto}
+  .st.is-current .st-btn{justify-content:flex-start;gap:7px;padding:0 13px 0 6px;font-size:13px}
+  .st:not(.is-current) .st-title{display:none}
+  .st:not(.is-current) .st-btn{padding:0 6px}
+}
+
+/* ── the card ─────────────────────────────────────────────────────── */
+.layout{max-width:calc(800px + 2 * var(--gutter));margin:0 auto;padding:14px var(--gutter) 0}
+.content{position:relative;display:flex;flex-direction:column;min-width:0;padding:30px 20px 0;border-radius:24px;background:#fff;border:1px solid rgba(255,255,255,.8);box-shadow:0 40px 90px -32px rgba(4,16,30,.75),0 1px 0 rgba(255,255,255,.9) inset}
+@media (min-width:640px){.content{padding:44px 40px 0;border-radius:var(--r-card)}}
+@media (min-width:1024px){.content{padding:52px 56px 0}}
+
+/* your selection, as chips */
+.picked{margin:-6px 0 22px}
+.picked dl{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:639px){
+  .picked{margin:-10px -20px 20px}
+  .picked dl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 20px}
+  .picked dl::-webkit-scrollbar{display:none}
+  .picked-row{flex:none;white-space:nowrap}
+}
+.picked-row{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border-radius:99px;background:var(--tint);font-size:12.5px;line-height:1.3}
+.picked-row dt{color:var(--ink-3);font-weight:500}
+.picked-row dd{color:var(--navy);font-weight:700}
+body[data-at="service"] .picked,body[data-at="done"] .picked{display:none}
+
+/* ── steps ────────────────────────────────────────────────────────── */
+.step{display:none}
+.step.is-active{display:block;animation:stepIn .5s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.step-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:30px}
+@media (min-width:768px){.step-head{margin-bottom:36px}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step-head .step-title{font-size:29px;line-height:1.12;font-weight:800;letter-spacing:-.026em;color:var(--ink);outline:none;text-wrap:balance}
+@media (min-width:768px){.step-head .step-title{font-size:38px;line-height:1.08}}
+@media (max-width:359px){.step-head .step-title,.done .step-title{font-size:26px}}
+.lede{font-size:15.5px;line-height:1.55;color:var(--ink-3);max-width:54ch}
+@media (min-width:768px){.lede{font-size:16.5px}}
+
+.panel{display:block}
+.block+.block{margin-top:36px;padding-top:34px;border-top:1px solid var(--line)}
+.block-head{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
+.block-head h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.022em}
+@media (min-width:768px){.block-head h2{font-size:21px}}
+.block-head p{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.sub-head{display:flex;flex-direction:column;gap:3px;padding-top:12px}
+.sub-head h3{font-size:16px;font-weight:700;letter-spacing:-.015em}
+.sub-head p{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.block-error{display:flex;gap:6px;align-items:flex-start;margin-top:12px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--error)}
+.block-error .i{width:16px;height:16px;margin-top:1px;stroke-width:2.2}
+
+/* ── fields ───────────────────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.span-2{grid-column:1/-1}}
+.grid>fieldset.field{margin:10px 0 4px}
+.grid>fieldset.field:first-child{margin-top:0}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:0;border:0}
+fieldset.field{display:block}
+fieldset.field>legend{padding:0;margin-bottom:10px}
+.label{font-size:15.5px;font-weight:700;line-height:1.35;letter-spacing:-.012em;color:var(--ink)}
+.opt{font-weight:500;color:var(--ink-4)}
+.control{display:block;width:100%;height:58px;margin:0;padding:0 16px;border:1.5px solid var(--field-line);border-radius:var(--r-field);background-color:var(--field);font-size:16px;line-height:24px;font-weight:500;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.control::placeholder{color:transparent}
+.control:focus::placeholder{color:var(--ink-4)}
+.control:hover{background-color:var(--field-hover);border-color:var(--line-2)}
+.control:focus{outline:none;background-color:#fff;border-color:var(--blue);box-shadow:var(--focus)}
+select.control{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231362A6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px;cursor:pointer}
+select.control option{color:var(--ink)}
+input[type="date"].control{padding-right:12px}
+input[type="date"].control::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.control.mono{letter-spacing:.08em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.control.mono::placeholder{letter-spacing:.05em}
+
+/* label inside the field: rests in the middle while empty, floats up once there is a value */
+.float{position:relative}
+.float>.label{position:absolute;z-index:1;top:10px;left:17.5px;right:17.5px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:top .2s var(--ease),font-size .2s var(--ease),line-height .2s var(--ease),color .2s}
+.float>.label .opt{color:inherit;font-weight:inherit}
+.float .control{padding-top:24px;padding-bottom:6px}
+.float.is-empty:not(.is-long):not(.is-date):not(:focus-within)>.label,
+.float.measure-rest>.label{top:19px;font-size:16px;line-height:20px;font-weight:500;letter-spacing:-.006em}
+.float.measure-raise>.label{top:10px;font-size:12px;line-height:16px;letter-spacing:0;white-space:nowrap}
+.float.measure-rest>.label,.float.measure-raise>.label{transition:none}
+.float:focus-within>.label{color:var(--blue)}
+.float:has(.control:-webkit-autofill)>.label{top:10px;font-size:12px;line-height:16px}
+.float.is-2line>.label{white-space:normal;overflow:visible;line-height:15px}
+.float.is-2line .control{height:76px;padding-top:42px}
+.float.is-empty select.control:not([data-cc]),.float.is-date.is-empty .control{color:var(--ink-4)}
+.float.is-empty:not(.is-long):not(:focus-within) select.control:not([data-cc]){color:transparent}
+.float.is-invalid>.label{color:var(--error)}
+/* a tick once a typed answer is complete and valid */
+.float.is-ok::after{content:"";position:absolute;z-index:1;right:14px;top:17px;width:24px;height:24px;border-radius:50%;background:var(--ok) center/13px no-repeat,linear-gradient(135deg,var(--blue),var(--lblue));pointer-events:none;animation:pop .35s var(--spring) both}
+.float.is-ok.is-2line::after{top:26px}
+.float.is-ok .control{padding-right:48px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.phone{display:flex;gap:8px}
+.float .phone select.control{flex:none;width:96px;padding:0 32px 0 16px;background-position:right 12px center;color:var(--ink)}
+.float.is-phone>.label{left:calc(96px + 8px + 17.5px)}
+.static{display:flex;align-items:center;height:58px;padding:0 16px;border-radius:var(--r-field);background:var(--tint-2);border:1.5px dashed var(--line-2);color:var(--ink-2);font-weight:600}
+.float.is-static .static{display:block;padding:24px 16px 6px;line-height:24px}
+.hint{font-size:12.5px;line-height:1.45;color:var(--ink-3);padding:0 4px}
+.error{display:flex;gap:5px;align-items:flex-start;padding:0 4px;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--error)}
+.error .i{width:14px;height:14px;margin-top:1px;stroke-width:2.2}
+.is-invalid .control{border-color:var(--error-line);background-color:var(--error-bg)}
+.is-invalid .control:focus{box-shadow:0 0 0 4px rgba(229,72,77,.14)}
+.is-invalid .choice,.is-invalid .check input{border-color:var(--error-line)}
+
+/* yes / no and short answers: a sliding switch */
+.seg{--n:2;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:4px;border-radius:16px;background:var(--field);box-shadow:inset 0 0 0 1.5px var(--field-line);isolation:isolate;transition:box-shadow .2s,background-color .2s}
+.seg--wrap{--n:3}
+.seg::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));border-radius:12px;background:#fff;box-shadow:0 6px 16px -6px rgba(11,27,43,.28),0 0 0 1px rgba(19,98,166,.1);opacity:0;transform:translateX(0);transition:transform .45s var(--spring),opacity .2s}
+.seg:has(input:checked)::before{opacity:1}
+.seg:has(label:nth-child(2) input:checked)::before{transform:translateX(100%)}
+.seg:has(label:nth-child(3) input:checked)::before{transform:translateX(200%)}
+.seg label{position:relative;z-index:1;display:block;min-width:0}
+.seg input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink-3);text-align:center;transition:color .2s}
+.seg label:hover span{color:var(--ink)}
+.seg input:checked+span{color:var(--navy);font-weight:700}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:-2px}
+.is-invalid .seg{background:var(--error-bg);box-shadow:inset 0 0 0 1.5px var(--error-line)}
+
+/* choice cards */
+.choices{display:grid;gap:12px}
+@media (min-width:640px){.choices.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.choice{position:relative;display:flex;flex-direction:column;padding:20px 54px 20px 20px;border:1.5px solid var(--line);border-radius:var(--r-tile);background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .3s var(--ease),transform .3s var(--ease),background-color .2s}
+.choice::after{content:"";position:absolute;top:19px;right:18px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;transition:all .3s var(--spring)}
+.choice:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(11,27,43,.35)}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.choice-title{font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.choice-desc{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.choice.is-checked{border-color:transparent;background:linear-gradient(var(--tint-2),var(--tint-2)) padding-box,var(--grad) border-box;box-shadow:0 18px 36px -20px rgba(35,127,194,.7)}
+.choice.is-checked::after{border-color:transparent;background:var(--ok) center/12px no-repeat,linear-gradient(135deg,var(--navy),var(--blue));transform:scale(1.05)}
+.choice:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+
+/* read-only facts: soft tiles */
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+@media (min-width:640px){.info{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}
+.info-row{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:var(--tint);border:1px solid #DCEBF6}
+.info-row dt{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.info-row dd{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:16.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.info-row dd small{font-size:13px;font-weight:500;letter-spacing:0;line-height:1.45;color:var(--ink-3)}
+.info-val{display:inline-flex;align-items:center;gap:9px}
+.flag{width:24px;height:12px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.subq+.subq{margin-top:30px}
+.subq-title{font-size:16px;font-weight:700;margin-bottom:12px;letter-spacing:-.015em}
+
+/* plans */
+.tabs{display:inline-flex;gap:2px;margin-bottom:16px;padding:4px;border-radius:14px;background:var(--field)}
+.tab{height:38px;padding:0 16px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--ink-3)}
+.tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 4px 12px -4px rgba(11,27,43,.2)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:640px){.plans.multi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .3s var(--ease),transform .3s var(--ease)}
+.plan:hover{transform:translateY(-2px);box-shadow:0 18px 36px -22px rgba(11,27,43,.4)}
+.plan>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.plan-main{display:flex;flex-direction:column;gap:6px;padding:22px 22px 6px;cursor:pointer;flex:1}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:14px}
+.plan-logo{display:flex;align-items:center;height:34px}
+.plan-logo img{max-height:34px;max-width:120px;width:auto;object-fit:contain}
+.plan-tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 6px 14px -6px rgba(35,127,194,.75)}
+.plan-price{display:flex;align-items:baseline;gap:6px}
+.plan-price strong{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.04em}
+.plan-price span{font-size:14px;font-weight:600;color:var(--ink-3)}
+.plan-lead{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.plan-sub{font-size:16px;font-weight:700;letter-spacing:-.015em}
+.plan-desc{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.plan-list{list-style:none;margin:14px 0 0;padding:16px 0 0;border-top:1px dashed var(--line-2);display:grid;gap:9px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.plan-list li{position:relative;padding-left:28px}
+.plan-list li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--ok) center/10px no-repeat,linear-gradient(135deg,var(--blue),var(--lblue))}
+.plan-foot{padding:4px 22px 12px}
+.plan.is-checked{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:0 22px 44px -24px rgba(35,127,194,.75)}
+.plan:has(>input:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+.checks{list-style:none;padding:0;display:grid;gap:0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.checks li{position:relative;padding:10px 0 10px 28px;border-top:1px solid var(--line)}
+.checks li:first-child{border-top:0;padding-top:2px}
+.checks li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--ok) center/10px no-repeat,linear-gradient(135deg,var(--blue),var(--lblue))}
+.checks li:first-child::before{top:3px}
+.link-btn{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0;border:0;background:none;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none}
+.link-btn:hover{color:var(--blue)}
+.link-btn .i{width:14px;height:14px;stroke-width:2.4;transition:transform .2s var(--ease)}
+.link-btn:hover .i{transform:translateX(2px)}
+.offer,.chosen{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:var(--tint)}
+.offer{margin-bottom:16px}
+.offer .link-btn,.chosen .link-btn{margin-left:auto}
+.offer .plan-logo,.chosen .plan-logo{height:44px;padding:5px 9px;border-radius:12px;background:#fff;box-shadow:0 4px 12px -6px rgba(11,27,43,.25)}
+.offer .plan-logo img,.chosen .plan-logo img{max-height:30px}
+.offer-txt,.chosen-txt{display:flex;flex-direction:column;flex:1 1 170px;min-width:0;line-height:1.35}
+.offer-txt span,.chosen-txt span{font-size:13px;color:var(--ink-3)}
+.offer-txt b,.chosen-txt b{font-weight:800;letter-spacing:-.015em}
+
+/* uploads: a row per document, with its own Upload button */
+.uploads{display:grid;gap:10px}
+.field[data-upload]{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:2px;min-height:76px;padding:14px 14px 14px 16px;border:1.5px dashed var(--line-2);border-radius:18px;background:#fff;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.field[data-upload]::before{content:"";grid-column:1;grid-row:1/span 2;width:44px;height:44px;border-radius:13px;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231362A6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M12 17.5v-6'/%3E%3Cpath d='m9.5 14 2.5-2.5 2.5 2.5'/%3E%3C/svg%3E") center/22px no-repeat;transition:background .3s}
+.field[data-upload]:has(.file:not([hidden]))::before{background:var(--ok) center/18px no-repeat,linear-gradient(135deg,var(--blue),var(--lblue));animation:pop .4s var(--spring) both}
+.field[data-upload]:hover{border-color:var(--blue);background:var(--tint-2)}
+.field[data-upload]:has(.drop.is-over){border-color:var(--blue);border-style:solid;background:var(--tint);box-shadow:var(--focus)}
+.field[data-upload]:has(.file:not([hidden])){border-style:solid;border-color:var(--line)}
+.field[data-upload]:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.field[data-upload]>.label{grid-column:2;grid-row:1;align-self:end;font-size:15px;font-weight:700;line-height:1.35}
+.drop{display:contents}
+.drop input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop-s{grid-column:2;grid-row:2;align-self:start;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.drop-t{grid-column:3;grid-row:1/span 2;display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:99px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(19,98,166,.9);transition:background-color .2s}
+.field[data-upload]:hover .drop-t{background:var(--blue)}
+.file{display:contents}
+.file-meta{grid-column:2;grid-row:2;align-self:start;display:flex;gap:6px;min-width:0;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink-2)}
+.file-size{flex:none}
+.file-size::before{content:"·";margin-right:6px}
+.text-btn{grid-column:3;grid-row:1/span 2;position:relative;z-index:3;min-height:44px;padding:0 6px;border:0;background:none;font-size:13.5px;font-weight:700;color:var(--ink-3)}
+.text-btn:hover{color:var(--error)}
+.field[data-upload]>.error{grid-column:1/-1;grid-row:3;margin-top:6px}
+@media (max-width:479px){
+  .field[data-upload]{grid-template-columns:0 minmax(0,1fr) auto;column-gap:0;padding:14px}
+  .field[data-upload]::before{display:none}
+  .drop-t,.text-btn{margin-left:12px}
+}
+.meter{display:grid;gap:8px;margin-top:14px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.meter-row{display:flex;justify-content:space-between;gap:12px}
+.meter-row b{font-weight:700;color:var(--ink-2)}
+.bar{height:6px;border-radius:99px;background:var(--field);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--grad);transition:width .5s var(--ease)}
+.meter.is-over,.meter.is-over .meter-row b{color:var(--error)}
+.meter.is-over .bar i{background:var(--error-line)}
+
+/* consent */
+.check{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:14px 16px;border-radius:16px;background:var(--tint-2);border:1.5px solid var(--line);cursor:pointer;transition:border-color .2s,background-color .2s}
+.check:hover{border-color:var(--line-2)}
+.check input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--ink-4);border-radius:7px;background:#fff;cursor:pointer;transition:all .25s var(--spring)}
+.check input:checked{border-color:transparent;background:var(--ok) center/13px no-repeat,linear-gradient(135deg,var(--navy),var(--blue));transform:scale(1.05)}
+.check input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.check span{font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)}
+.check.is-checked{border-color:transparent;background:linear-gradient(var(--tint-2),var(--tint-2)) padding-box,var(--grad) border-box}
+.checks-stack{display:grid;gap:10px}
+
+/* notes */
+.note{display:block;padding:14px 16px;border-radius:16px;background:var(--tint);font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.note .i{display:none}
+
+/* review */
+.summary{display:grid;gap:14px}
+.sum-group{padding:4px 18px 6px;border-radius:18px;background:var(--tint-2);border:1px solid var(--line)}
+.sum-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum-head h3{font-size:15px;font-weight:800;letter-spacing:-.015em}
+.sum-edit{height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font-size:13px;font-weight:700}
+.sum-edit:hover{border-color:var(--blue)}
+.sum-list{display:grid}
+.sum-row{display:grid;gap:2px;padding:11px 0;border-bottom:1px solid #E6EDF2}
+.sum-row:last-child{border-bottom:0}
+@media (min-width:640px){.sum-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}}
+.sum-row dt{font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+.sum-row dd{font-size:14.5px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+.sum-row dd.empty{font-weight:500;color:var(--ink-4)}
+details.sum-details{border-radius:18px;border:1px solid var(--line);background:var(--tint-2);padding:0 18px}
+details.sum-details>summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;font-size:15.5px;font-weight:800;list-style:none}
+details.sum-details>summary::-webkit-details-marker{display:none}
+details.sum-details>summary .i{margin-left:auto;width:18px;height:18px;color:var(--navy);transition:transform .25s var(--ease)}
+details.sum-details[open]>summary .i{transform:rotate(180deg)}
+details.sum-details .summary{padding:0 0 18px}
+details.sum-details .sum-group{background:#fff}
+
+/* ── actions ──────────────────────────────────────────────────────── */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:40px -20px 0;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 24px 24px;background:rgba(245,250,253,.92)}
+@media (min-width:640px){.actions{margin:44px -40px 0;padding:20px 40px;border-radius:0 0 var(--r-card) var(--r-card)}}
+@media (min-width:1024px){.actions{margin:48px -56px 0;padding:22px 56px}}
+@media (max-width:767px){.actions{position:sticky;bottom:0;z-index:15;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);background:rgba(245,250,253,.86)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:16px;font-size:16px;font-weight:700;letter-spacing:-.012em;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .25s,background-color .2s,color .2s}
+.btn .i{width:18px;height:18px;stroke-width:2.3;transition:transform .25s var(--ease)}
+.btn-primary{color:#fff;background:var(--grad-btn);box-shadow:0 14px 28px -14px rgba(19,98,166,.95),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 34px -14px rgba(19,98,166,1),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-primary:hover .i-next{transform:translateX(3px)}
+.btn-primary:active{transform:translateY(0) scale(.985)}
+.btn-primary[aria-busy="true"]{opacity:.75;cursor:progress}
+.btn-ghost{background:transparent;color:var(--ink-2);padding:0 18px}
+.btn-ghost:hover{background:var(--field);color:var(--ink)}
+.btn-ghost:hover .i-back{transform:translateX(-3px)}
+#btn-next{margin-left:auto;min-width:210px}
+.status{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--error)}
+.status:empty{display:none}
+.status .i{width:16px;height:16px;stroke-width:2.2}
+.status.is-info{color:var(--ink-3)}
+@media (max-width:639px){
+  .status{order:-1;flex-basis:100%}
+  #btn-back{padding:0 14px}
+  #btn-next{flex:1;min-width:0;height:auto;min-height:54px;padding:8px 18px;white-space:normal;line-height:1.2;text-align:center}
+}
+@media (max-width:379px){#btn-back .i-back{display:none}#btn-next .i-next{display:none}}
+
+/* footer on the colour */
+.foot{max-width:calc(800px + 2 * var(--gutter));margin:0 auto;padding:22px var(--gutter) 36px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.74);letter-spacing:0}
+.foot-in{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.foot-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px}
+.lang select{height:34px;padding:0 24px 0 12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/11px;-webkit-appearance:none;appearance:none;font-size:12.5px;color:#fff;cursor:pointer}
+.lang option{color:var(--ink)}
+
+/* done */
+[data-step="done"]{padding:8px 0 44px}
+.done{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:520px;margin:0 auto;text-align:center}
+.done-mark{width:96px;height:96px;margin-bottom:6px}
+.done-mark circle{fill:url(#doneGrad);transform-origin:center;animation:pop .6s var(--spring) both}
+.done-mark path{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:54;stroke-dashoffset:54;animation:draw .55s .35s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done .step-title{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.026em;outline:none;text-wrap:balance}
+@media (min-width:768px){.done .step-title{font-size:38px}}
+.done .lede{margin:0 auto}
+.done .note{text-align:left}
+.done .btn-ghost{border:1.5px solid var(--line-2);margin-top:6px}
+.confetti{position:absolute;left:50%;top:48px;width:0;height:0;pointer-events:none}
+.confetti i{position:absolute;left:0;top:0;width:9px;height:14px;border-radius:3px;opacity:0;animation:burst 1.3s var(--ease) forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* address suggestions */
+.ac{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 24px 48px -20px rgba(11,27,43,.4)}
+.ac-list button{display:flex;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:none;text-align:left;font-size:14.5px;font-weight:500;line-height:1.35}
+.ac-list button:hover,.ac-list button:focus-visible{background:var(--tint);outline:none}
+
+/* dialogs */
+dialog{width:calc(100% - 32px);max-width:560px;padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px rgba(4,16,30,.75)}
+dialog::backdrop{background:rgba(4,16,30,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlgIn .4s var(--ease) both}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:639px){dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:90dvh}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 22px 8px 26px}
+.sheet-head h2{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
+.sheet-head p{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-3)}
+.sheet-body{display:grid;gap:16px;padding:12px 26px 24px;overflow:auto;max-height:60dvh;font-size:15px;line-height:1.55}
+.sheet-body h3{font-size:14.5px;font-weight:800}
+.fine{font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+.sheet-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 26px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--tint-2);border-radius:0 0 26px 26px}
+@media (max-width:639px){.sheet-foot{border-radius:0}.sheet-foot .btn{flex:1}}
+.icon-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px 0 0;border:0;border-radius:50%;background:var(--field);color:var(--ink-2);transition:background-color .2s}
+.icon-btn:hover{background:var(--field-hover)}
+.icon-btn .i{width:16px;height:16px;stroke-width:2.4}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}.done-mark path{stroke-dashoffset:0}}
+
+/* ═════ v5 additions: V5 content in the glass-card-on-colour design ═════ */
+a.nav-help{text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:16px;flex:none}
+.nav-q{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.8)}
+@media (max-width:767px){.nav-q{display:none}}
+.proto-opts{display:inline-flex;align-items:center;gap:4px}
+.proto-opts a{padding:3px 10px;border-radius:99px;color:rgba(255,255,255,.85);text-decoration:none}
+.proto-opts a:hover{background:rgba(255,255,255,.1)}
+.proto-opts a[aria-current]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+
+/* hero on the colour: above the form on phones and tablets, beside it on wide screens */
+.page{max-width:calc(800px + 2 * var(--gutter));margin:0 auto}
+.hero{padding:6px var(--gutter) 24px;color:#fff}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 14px 0 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px;font-weight:600;color:rgba(255,255,255,.94)}
+.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#A3CEEB;box-shadow:0 0 0 4px rgba(163,206,235,.22)}
+.hero-title{margin-top:16px;font-size:36px;line-height:1.06;font-weight:800;letter-spacing:-.035em}
+.hero-title em{font-style:normal;color:#A3CEEB}
+.hero-intro{margin-top:12px;max-width:36ch;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+.hero-note{display:none}
+.hero-note-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#A3CEEB}
+.hero-note-ico .i{width:20px;height:20px}
+.hero-note b{display:block;font-size:14px;font-weight:700}
+.hero-note p{margin-top:3px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.74)}
+@media (max-width:359px){.hero-title{font-size:32px}}
+@media (min-width:768px){
+  .hero{padding:14px var(--gutter) 30px}
+  .hero-title{font-size:46px}
+  .hero-intro{font-size:17px}
+  .hero-note{display:flex;gap:14px;align-items:flex-start;max-width:520px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+}
+@media (min-width:1180px){
+  .nav-in,.foot{max-width:1260px}
+  .page{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:56px;align-items:start;max-width:1260px;padding:0 var(--gutter)}
+  .hero{position:sticky;top:28px;padding:52px 0 0}
+  .page .tracker,.page .layout{max-width:none;padding-left:0;padding-right:0}
+}
+@media (min-width:1360px){.page{grid-template-columns:400px minmax(0,1fr);column-gap:72px}.hero-title{font-size:52px}}
+
+/* card header: service tag and step count */
+.step-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-size:13px;font-weight:700;letter-spacing:.01em}
+.step-meta .tag{color:var(--ink-3);font-weight:600}
+.step-meta .count{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* soft notes with an icon */
+.soft-note{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:15px 16px;border-radius:16px;background:var(--tint);font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.soft-note .i{flex:none;width:18px;height:18px;margin-top:1px;color:var(--navy)}
+fieldset.field>.hint{margin-top:8px}
+.check a{color:var(--navy);font-weight:700;text-underline-offset:3px}
+.checks-stack+.soft-note{margin-top:18px}
+
+/* one message for the step */
+.notice{display:flex;gap:10px;align-items:flex-start;margin-top:28px;padding:14px 16px;border-radius:16px;background:var(--error-bg);border:1.5px solid #F4C7CB;color:var(--error);font-size:14px;font-weight:600;line-height:1.45}
+.notice .i{width:18px;height:18px;margin-top:1px;stroke-width:2.2}
+
+/* save a draft on this device */
+.draftbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin-top:26px;font-size:13.5px;line-height:1.4;color:var(--ink-3)}
+.draft-check{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--ink-2);font-weight:600}
+.draft-check input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--ink-4);border-radius:6px;background:#fff;cursor:pointer;transition:all .25s var(--spring)}
+.draft-check input:checked{border-color:transparent;background:var(--ok) center/12px no-repeat,linear-gradient(135deg,var(--navy),var(--blue))}
+.draft-status:empty{display:none}
+.draft-del{min-height:44px;margin-left:auto;padding:0;border:0;background:none;color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.draft-del:hover{color:var(--blue)}
+@media (max-width:479px){.draft-del{margin-left:0}}
+.draftbar+.actions{margin-top:20px}
+
+/* phones: a compact support button, so the partner line under the title stays whole */
+@media (max-width:479px){.nav-help{height:40px;padding:0 14px;gap:6px;font-size:13px}.nav-help .i{display:none}.nav-right{gap:0}}
+@media (max-width:379px){.nav-help{width:40px;padding:0;gap:0;font-size:0}.nav-help .i{display:block}}
+/* the confetti stays inside the card, so the page never scrolls sideways (clip keeps the sticky action bar working) */
+.content{overflow:clip}
+
+/* footer */
+.foot-q{font-size:13px;color:rgba(255,255,255,.88)}
+.foot-note{max-width:64ch}
+.foot a{color:#fff;font-weight:600;text-underline-offset:3px}
+
+/* finish */
+.done .btn-primary{margin-top:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+
+<!-- PROTOTYPE ONLY: remove this strip in production -->
+<div class="proto" role="note">
+  <span><b>Design prototype</b> · nothing is sent</span>
+  <span class="proto-opts">Option: <a href="./" aria-current="page">1 · Blue</a><a href="../apple/">2 · Apple style</a></span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 8 7 9.5 4.1-1.5 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand">
+      <span class="brand-ico"><img src="assets/aelixar-logo_mark.svg" alt="Aelixar" width="26" height="22"></span>
+      <p class="brand-txt"><b>Pre-arrival application</b><span>via Aether Connect Digital</span></p>
+    </div>
+    <div class="nav-right">
+      <span class="nav-q">Questions? We're here to help.</span>
+      <a class="nav-help" href="mailto:care@aetherconnect.ai" aria-label="Get support"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg>Get support</a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-eyebrow"><i class="dot" aria-hidden="true"></i>A smoother start in Canada</p>
+    <h1 class="hero-title" id="hero-title">Your new life<br><em>starts here.</em></h1>
+    <p class="hero-intro">Set up your banking before you arrive in Canada, with guidance from Aether Connect.</p>
+    <div class="hero-note">
+      <span class="hero-note-ico" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></span>
+      <div><b>Guidance, from application to arrival</b><p>Banking products and approvals are provided by BMO. Aether Connect supports your onboarding journey.</p></div>
+    </div>
+  </section>
+
+  <div class="work">
+    <nav class="tracker" aria-label="Application steps" data-scroll-anchor><ol class="stepper" data-stepper></ol></nav>
+    <div class="layout">
+    <main class="content" id="main">
+      <p class="sr-only" aria-live="polite" data-announce></p>
+      <!-- The three steps hold the V5 content ("Aether_Connect_BMO_Onboarding_V5.html") word for word.
+           Field names reuse the live partner form's names where the question is the same; new ones are listed in HANDOFF.md. -->
+      <form id="application" novalidate><!-- BLADE: method, action and @csrf once this is wired to a backend -->
+
+        <!-- STEP 1 · ABOUT YOU -->
+        <section class="step" data-step="about" aria-labelledby="h-about">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-about" tabindex="-1">First, a little about you.</h2>
+            <p class="lede">Just the essentials to help our team connect with you.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <fieldset class="field" data-required>
+                <legend class="label">Banking product</legend>
+                <div class="choices cols-3">
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="chequing_account" checked><span class="choice-body"><span class="choice-title">BMO Chequing Account</span></span></label>
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="student_gic"><span class="choice-body"><span class="choice-title">Student GIC</span></span></label>
+                  <label class="choice"><input type="radio" name="bmo_service_radio" value="chequing_and_gic"><span class="choice-body"><span class="choice-title">Chequing + GIC</span></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="block">
+              <div class="grid">
+                <div class="field">
+                  <label class="label" for="f-first">First name</label>
+                  <input class="control" id="f-first" name="first_name" type="text" autocomplete="given-name" placeholder="As on your passport" required data-msg="Please enter your first name.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-last">Last name</label>
+                  <input class="control" id="f-last" name="last_name" type="text" autocomplete="family-name" placeholder="As on your passport" required data-msg="Please enter your last name.">
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="f-email">Email address</label>
+                  <input class="control" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required data-msg="Enter a valid email address.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-phone">Mobile number with country code</label>
+                  <input class="control" id="f-phone" name="phone_number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required data-phone data-msg="Include a valid international phone number.">
+                </div>
+                <div class="field">
+                  <label class="label" for="f-country">Country of residence</label>
+                  <select class="control" id="f-country" name="current_country" required data-msg="Select your country.">
+                    <option value="">Select country</option>
+                    <option>India</option><option>Philippines</option><option>Pakistan</option><option>Vietnam</option><option>China</option><option>Colombia</option><option>Costa Rica</option><option>Morocco</option><option>Peru</option><option>Senegal</option><option>Trinidad and Tobago</option><option>Antigua and Barbuda</option><option>Saint Vincent and the Grenadines</option><option>Other country</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label class="label" for="f-status">Your planned status in Canada</label>
+                  <select class="control" id="f-status" name="immigration_status" required data-msg="Please select your status.">
+                    <option value="">Select your situation</option>
+                    <option value="Student">International student</option>
+                    <option value="Work Permit">Worker / work permit holder</option>
+                    <option value="Permanent Resident">Permanent resident</option>
+                    <option value="Other">Other / not yet sure</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="block">
+              <div class="grid">
+                <fieldset class="field span-2" data-required data-quiet>
+                  <legend class="label">Are you at least 14 years old?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="is_14_or_older" value="Yes"><span>Yes</span></label><label><input type="radio" name="is_14_or_older" value="No"><span>No</span></label></div>
+                </fieldset>
+                <fieldset class="field span-2" data-required data-quiet>
+                  <legend class="label">Are you applying for yourself?</legend>
+                  <div class="seg seg--fill"><label><input type="radio" name="applying_for_self" value="Yes"><span>Yes</span></label><label><input type="radio" name="applying_for_self" value="No"><span>No</span></label></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 · YOUR ARRIVAL -->
+        <section class="step" data-step="arrival" aria-labelledby="h-arrival">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-arrival" tabindex="-1">Tell us about your arrival.</h2>
+            <p class="lede">A few details about your move will help us guide you to the right next step.</p>
+          </header>
+          <div class="panel">
+            <div class="grid">
+              <div class="field">
+                <label class="label" for="f-arrival">Expected arrival date</label>
+                <input class="control" id="f-arrival" name="expected_arrival" type="date" required data-msg="Choose an arrival date.">
+              </div>
+              <div class="field">
+                <label class="label" for="f-province">Canadian province or territory</label>
+                <select class="control" id="f-province" name="province_territory" required data-msg="Select your province.">
+                  <option value="">Select province</option>
+                  <option>Alberta</option><option>British Columbia</option><option>Manitoba</option><option>New Brunswick</option><option>Newfoundland and Labrador</option><option>Northwest Territories</option><option>Nova Scotia</option><option>Nunavut</option><option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option><option>Saskatchewan</option><option>Yukon</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="f-city">Where will you live or study? (city) <span class="opt">(optional)</span></label>
+                <input class="control" id="f-city" name="city_in_canada" type="text" autocomplete="address-level2" placeholder="e.g. Toronto, Vancouver, Montreal">
+              </div>
+              <!-- international students -->
+              <div class="field span-2" data-show-if="immigration_status=Student">
+                <label class="label" for="f-school">Canadian school or institution</label>
+                <input class="control" id="f-school" name="canadian_institution" type="text" autocomplete="organization" placeholder="Enter your institution" required data-msg="Enter your institution.">
+              </div>
+              <fieldset class="field span-2" data-show-if="immigration_status=Student">
+                <legend class="label">Do you have an admission letter? <span class="opt">(optional)</span></legend>
+                <div class="seg seg--wrap"><label><input type="radio" name="has_admission_letter" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_admission_letter" value="No"><span>No</span></label><label><input type="radio" name="has_admission_letter" value="In progress"><span>In progress</span></label></div>
+              </fieldset>
+              <!-- workers -->
+              <div class="field span-2" data-show-if="immigration_status=Work Permit">
+                <label class="label" for="f-employer">Employer in Canada (optional)</label>
+                <input class="control" id="f-employer" name="employer_in_canada" type="text" autocomplete="organization" placeholder="Your employer name">
+              </div>
+              <fieldset class="field span-2" data-required data-msg="Select an answer.">
+                <legend class="label">Do you hold a valid passport?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="has_valid_passport" value="Yes"><span>Yes</span></label><label><input type="radio" name="has_valid_passport" value="No"><span>No</span></label></div>
+              </fieldset>
+              <fieldset class="field span-2" data-required data-msg="Select an answer.">
+                <legend class="label">Have you banked with BMO before?</legend>
+                <div class="seg seg--fill"><label><input type="radio" name="existing_bmo_relationship" value="No"><span>No</span></label><label><input type="radio" name="existing_bmo_relationship" value="Yes"><span>Yes</span></label></div>
+              </fieldset>
+              <!-- chequing and chequing + GIC -->
+              <fieldset class="field span-2" data-show-if="bmo_service_radio=chequing_account|chequing_and_gic">
+                <legend class="label">Can you arrange the required initial funds from an eligible country? <span class="opt">(optional)</span></legend>
+                <div class="seg seg--wrap"><label><input type="radio" name="initial_funds" value="Yes"><span>Yes</span></label><label><input type="radio" name="initial_funds" value="No"><span>No</span></label><label><input type="radio" name="initial_funds" value="Guidance"><span>I'd like guidance</span></label></div>
+                <p class="hint">The banking team will explain any applicable transfer or funding requirements.</p>
+              </fieldset>
+            </div>
+            <div class="soft-note"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>No passport numbers, PAN details, bank credentials or identity-document uploads are needed for this initial request. Secure verification can happen later through an approved process.</span></div>
+          </div>
+        </section>
+
+        <!-- STEP 3 · REVIEW -->
+        <section class="step" data-step="review" aria-labelledby="h-review">
+          <header class="step-head">
+            <p class="step-meta" data-meta></p>
+            <h2 class="step-title" id="h-review" tabindex="-1">You're almost there.</h2>
+            <p class="lede">Review your information and let us know you're happy to be contacted.</p>
+          </header>
+          <div class="panel">
+            <div class="block">
+              <div class="summary" id="review-summary"></div>
+            </div>
+            <div class="block">
+              <div class="checks-stack">
+                <div class="field" data-quiet>
+                  <label class="check"><input type="checkbox" name="consent" value="Confirmed" required><span>I consent to Aether Connect contacting me about this request and processing the details I provide as described in its <a href="https://aetherconnect.ai/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+                </div>
+                <div class="field" data-quiet>
+                  <label class="check"><input type="checkbox" name="bmo_acknowledgement" value="Confirmed" required><span>I understand that BMO provides the banking products, makes final eligibility and approval decisions, and may request further identity verification.</span></label>
+                </div>
+              </div>
+              <div class="soft-note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Prototype preview only. This form does not connect to your CRM or transmit your information.</span></div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <!-- FINISH -->
+      <section class="step" data-step="done" aria-labelledby="h-done">
+        <div class="done">
+          <div class="confetti" aria-hidden="true"></div>
+          <svg class="done-mark" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="doneGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1362A6"/><stop offset=".55" stop-color="#237FC2"/><stop offset="1" stop-color="#479DD6"/></linearGradient></defs><circle cx="48" cy="48" r="46"/><path d="M30 49.5 42.5 62 66 36"/></svg>
+          <h2 class="step-title" id="h-done" tabindex="-1">The new journey is ready.</h2>
+          <p class="lede">You've reached the end of the interactive customer application prototype.</p>
+          <div class="note"><b>Design preview — no application submitted.</b><br>Your information has not been sent; any local draft has been cleared. Connect this experience to your existing lead API, eligibility rules, privacy consent records and secure KYC process before publishing it to customers.</div>
+          <button type="button" class="btn btn-primary" data-restart>Try the form again</button>
+        </div>
+      </section>
+
+      <div class="notice" role="alert" data-notice hidden><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span></span></div>
+
+      <div class="draftbar" data-draftbar>
+        <label class="draft-check"><input type="checkbox" id="remember"><span>Save draft on this device (private device only)</span></label>
+        <span class="draft-status" id="saved" role="status"></span>
+        <button type="button" class="draft-del" id="clearDraft">Delete saved draft</button>
+      </div>
+
+      <div class="actions" data-actions>
+        <button type="button" class="btn btn-ghost" id="btn-back"><svg class="i i-back" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+        <button type="button" class="btn btn-primary" id="btn-next"><span data-next-label>Continue</span><svg class="i i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+
+    </main>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-q">Questions? <a href="mailto:care@aetherconnect.ai">Contact our support team</a></p>
+    <p class="foot-note">Aether Connect provides application assistance, not banking services. BMO banking products and approval decisions are provided by Bank of Montreal. &nbsp;·&nbsp; <a href="https://aetherconnect.ai/terms-of-service/">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+/* One script for both designs. <html data-design="blue|apple"> picks the step tracker. */
+const DESIGN = document.documentElement.dataset.design;
+const STEPS = ['about', 'arrival', 'review'];
+const META = { about: { title: 'About you' }, arrival: { title: 'Your arrival' }, review: { title: 'Review' } };
+const SERVICE_NAME = { student_gic: 'Student GIC', chequing_account: 'Canadian chequing account', chequing_and_gic: 'Student GIC + chequing account' };
+const DRAFT_KEY = 'aelixar-prearrival-v5-draft';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (id) => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const isoDay = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+const params = new URLSearchParams(location.search);
+
+const form = $('#application');
+const sections = Object.fromEntries($$('.step').map((s) => [s.dataset.step, s]));
+const btnNext = $('#btn-next'), btnBack = $('#btn-back');
+const notice = $('[data-notice]');
+const remember = $('#remember'), savedEl = $('#saved');
+let step = 'about';
+let reached = new Set(['about']);
+
+/* arrival: from today, up to 12 months ahead */
+const arrivalInput = $('#f-arrival');
+const maxDay = new Date(); maxDay.setFullYear(maxDay.getFullYear() + 1);
+arrivalInput.min = isoDay(new Date()); arrivalInput.max = isoDay(maxDay);
+
+/* ── fields ──────────────────────────────────────────────────────────── */
+let errSeq = 0;
+$$('.field', form).forEach((field) => {
+  const p = document.createElement('p');
+  p.className = 'error'; p.id = `err-${++errSeq}`; p.hidden = true;
+  p.innerHTML = `${icon('alert')}<span></span>`;
+  field.appendChild(p);
+});
+
+/* labels sit inside the text fields: in the middle while empty, small at the top once filled */
+$$('.field', form).forEach((field) => {
+  if (field.matches('fieldset') || !$(':scope > .label', field) || !$(':scope > .control', field)) return;
+  field.classList.add('float');
+  if ($(':scope > input[type="date"]', field)) field.classList.add('is-date');
+});
+const controlOf = (field) => $('input:not([type="hidden"]), select, textarea', field);
+function syncFloat(field) {
+  const c = controlOf(field);
+  field.classList.toggle('is-empty', !!c && !c.value);
+  if (DESIGN === 'blue') {
+    const typed = !!c && c.tagName === 'INPUT' && c.type !== 'date';
+    field.classList.toggle('is-ok', typed && !!c.value.trim() && !c.disabled && !checkField(field));
+  }
+}
+const syncFloats = () => $$('.field.float').forEach(syncFloat);
+function fitLabels() {
+  $$('.field.float').forEach((f) => {
+    if (!f.offsetParent) return;
+    const l = $(':scope > .label', f);
+    f.classList.remove('is-long', 'is-2line');
+    f.classList.add('measure-rest');
+    const rests = l.scrollWidth <= l.clientWidth + 1;
+    f.classList.replace('measure-rest', 'measure-raise');
+    const oneLine = l.scrollWidth <= l.clientWidth + 1;
+    f.classList.remove('measure-raise');
+    f.classList.toggle('is-long', !rests);
+    f.classList.toggle('is-2line', !oneLine);
+  });
+}
+
+function val(name) {
+  const els = $$(`[name="${name}"]`, form);
+  if (!els.length) return '';
+  if (els[0].type === 'radio') return (els.find((e) => e.checked) || {}).value || '';
+  if (els[0].type === 'checkbox') return els[0].checked ? els[0].value : '';
+  return els[0].value.trim();
+}
+
+function applyConditions() {
+  $$('[data-show-if]', form).forEach((w) => {
+    const rule = w.dataset.showIf, at = rule.indexOf('=');
+    w.hidden = !rule.slice(at + 1).split('|').includes(val(rule.slice(0, at)));
+    $$('input, select, textarea', w).forEach((c) => { c.disabled = w.hidden; });
+    if (w.hidden) setFieldError(w, '');
+  });
+  fitLabels();
+}
+
+function syncChecked() {
+  $$('.choice, .check').forEach((el) => { const i = $('input', el); el.classList.toggle('is-checked', !!i && i.checked); });
+}
+
+/* ── validation (the V5 rules and messages) ─────────────────────────── */
+function checkField(field) {
+  if (field.closest('[hidden]')) return '';
+  const radios = $$('input[type="radio"]', field);
+  if (radios.length) return field.hasAttribute('data-required') && !radios.some((r) => r.checked) ? (field.dataset.msg || 'Select an answer.') : '';
+  const cb = $('input[type="checkbox"]', field);
+  if (cb) return cb.required && !cb.checked ? 'Required' : '';
+  const c = controlOf(field);
+  if (!c || c.disabled) return '';
+  const v = c.value.trim();
+  if (c.required && !v) return c.dataset.msg || 'Answer this question.';
+  if (!v) return '';
+  if (c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return c.dataset.msg;
+  if (c.hasAttribute('data-phone') && v.replace(/\D/g, '').length < 8) return c.dataset.msg;
+  return '';
+}
+
+function setFieldError(field, msg) {
+  const err = $(':scope > .error', field);
+  field.classList.toggle('is-invalid', !!msg);
+  const show = !!msg && !field.hasAttribute('data-quiet') && msg !== true;
+  if (err) { err.hidden = !show; $('span', err).textContent = show ? msg : ''; }
+  $$('input, select, textarea', field).forEach((c) => {
+    if (msg) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+    if (show && err) c.setAttribute('aria-describedby', err.id); else if (c.getAttribute('aria-describedby') === err?.id) c.removeAttribute('aria-describedby');
+  });
+}
+
+function showNotice(msg) {
+  notice.hidden = !msg;
+  $('span', notice).textContent = msg || '';
+}
+
+function validate(id) {
+  const sec = sections[id];
+  const bad = [];
+  let msg = '';
+  $$('.field', sec).forEach((f) => { const m = checkField(f); setFieldError(f, m); if (m) bad.push(f); });
+  const fieldOf = (name) => $(`[name="${name}"]`, sec)?.closest('.field');
+  if (id === 'about') {
+    const age = val('is_14_or_older'), self = val('applying_for_self');
+    if (!age || !self) msg = 'Please answer the two eligibility questions.';
+    else if (age !== 'Yes' || self !== 'Yes') {
+      msg = 'This application route currently requires applicants aged 14 or older who are applying for themselves. Please contact our team for other situations.';
+      if (age !== 'Yes') { setFieldError(fieldOf('is_14_or_older'), true); bad.push(fieldOf('is_14_or_older')); }
+      if (self !== 'Yes') { setFieldError(fieldOf('applying_for_self'), true); bad.push(fieldOf('applying_for_self')); }
+    }
+    if (val('bmo_service_radio') !== 'chequing_account' && val('immigration_status') !== 'Student') {
+      msg = 'The Student GIC route is intended for international students. Please select international student or choose chequing only.';
+      if (val('immigration_status')) { setFieldError(fieldOf('immigration_status'), true); bad.push(fieldOf('immigration_status')); }
+    }
+  }
+  if (id === 'arrival') {
+    const a = val('expected_arrival');
+    if (a) {
+      const d = new Date(a + 'T12:00:00'), today = new Date(), max = new Date();
+      max.setFullYear(max.getFullYear() + 1);
+      if (Number.isNaN(d.getTime()) || d < new Date(today.toDateString()) || d > max) {
+        msg = 'For this pre-arrival route, choose an expected arrival date within the next 12 months.';
+        setFieldError(fieldOf('expected_arrival'), true); bad.push(fieldOf('expected_arrival'));
+      }
+    }
+  }
+  if (id === 'review' && bad.length) msg = 'Please accept the required consent and acknowledgement.';
+  const ok = !bad.length && !msg;
+  if (!ok && !msg) msg = 'Please check the highlighted fields before continuing.';
+  showNotice(ok ? '' : msg);
+  if (!ok) {
+    const first = bad[0];
+    const target = first && $('input:not(:disabled), select:not(:disabled), textarea', first);
+    if (target) { target.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    else notice.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  return ok;
+}
+
+/* the notice goes once every highlighted answer in the step is fixed */
+function refreshNotice() {
+  if (notice.hidden || !sections[step]) return;
+  if (!$$('.field.is-invalid', sections[step]).length) showNotice('');
+}
+
+/* ── review ──────────────────────────────────────────────────────────── */
+function longDate(v) {
+  if (!v) return '';
+  return new Date(v + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function buildReview() {
+  const groups = [
+    ['Your services', 'about', [['Banking service', SERVICE_NAME[val('bmo_service_radio')] || '']]],
+    ['Your details', 'about', [['Name', [val('first_name'), val('last_name')].filter(Boolean).join(' ')], ['Email', val('email')], ['Phone', val('phone_number')], ['Current country', val('current_country')]]],
+    ['Your arrival', 'arrival', [['Destination', [val('city_in_canada'), val('province_territory')].filter(Boolean).join(', ')], ['Expected arrival', longDate(val('expected_arrival'))]]]
+  ];
+  $('#review-summary').innerHTML = groups.map(([title, go, rows]) => `<div class="sum-group"><div class="sum-head"><h3>${esc(title)}</h3>
+    <button type="button" class="sum-edit" data-goto="${go}" aria-label="Edit ${esc(title.toLowerCase())}">Edit</button></div>
+    <dl class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><dt>${esc(k)}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : '—'}</dd></div>`).join('')}</dl></div>`).join('');
+}
+
+/* ── step tracker ────────────────────────────────────────────────────── */
+function renderSteppers() {
+  const done = step === 'done';
+  const cur = done ? STEPS.length : STEPS.indexOf(step);
+  const html = STEPS.map((id, i) => {
+    const cls = i < cur ? 'is-done' : i === cur ? 'is-current' : 'is-todo';
+    const can = !done && reached.has(id) && i !== cur;
+    const num = `<span class="st-num">${i < cur ? icon('check') : i + 1}</span>`;
+    const attrs = `type="button" class="st-btn" data-goto="${id}" ${can ? '' : 'disabled'} ${i === cur ? 'aria-current="step"' : ''}`;
+    if (DESIGN === 'blue') {
+      return `<li class="st ${cls}"><button ${attrs} aria-label="${esc(`Step ${i + 1}: ${META[id].title}${i < cur ? ', done' : ''}`)}">${num}<span class="st-title">${esc(META[id].title)}</span></button></li>`;
+    }
+    return `<li class="st ${cls}"><button ${attrs}>${num}<span class="st-title">${esc(META[id].title)}${i < cur ? '<span class="sr-only">, done</span>' : ''}</span>${can && i < cur ? '<span class="st-edit" aria-hidden="true">Edit</span>' : ''}</button></li>`;
+  }).join('');
+  $$('[data-stepper]').forEach((ol) => { ol.innerHTML = html; });
+  if (DESIGN === 'blue') {
+    const ol = $('[data-stepper]'), now = $('.st.is-current', ol);
+    if (now) ol.scrollLeft = now.offsetLeft - (ol.clientWidth - now.offsetWidth) / 2;
+  } else {
+    $('[data-pct-bar]').style.width = `${done ? 100 : Math.round(((cur + 1) / STEPS.length) * 100)}%`;
+    $('[data-mprog-count]').textContent = done ? 'Finished' : `Step ${cur + 1} of ${STEPS.length}`;
+  }
+}
+const mToggle = $('[data-mprog-toggle]'), mList = $('#mprog-list');
+function closeStepList() { if (mList) { mList.hidden = true; mToggle.setAttribute('aria-expanded', 'false'); } }
+if (mToggle) mToggle.addEventListener('click', () => { const open = mList.hidden; mList.hidden = !open; mToggle.setAttribute('aria-expanded', String(open)); });
+
+/* ── step display ────────────────────────────────────────────────────── */
+function setMeta() {
+  $$('[data-meta]').forEach((e) => {
+    const i = STEPS.indexOf(e.closest('.step').dataset.step);
+    e.innerHTML = `<span class="tag">Canada newcomer services</span><span class="count">Step ${i + 1} of ${STEPS.length}</span>`;
+  });
+}
+
+function scrollToForm() {
+  const a = $$('[data-scroll-anchor]').find((el) => el.offsetParent);
+  if (!a) return;
+  const top = a.getBoundingClientRect().top;
+  const offset = DESIGN === 'apple' ? 66 : 12;
+  if (top < offset) window.scrollTo({ top: Math.max(0, top + scrollY - offset), behavior: reduceMotion ? 'auto' : 'smooth' });
+}
+
+function showStep(id, { focus = true } = {}) {
+  step = id;
+  document.documentElement.dataset.at = id;
+  if (id !== 'done') reached.add(id);
+  const done = id === 'done';
+  $$('.step').forEach((s) => s.classList.toggle('is-active', s.dataset.step === id));
+  $('[data-actions]').hidden = done;
+  $('[data-draftbar]').hidden = done;
+  showNotice('');
+  applyConditions();
+  setMeta();
+  if (id === 'review') buildReview();
+  btnBack.hidden = STEPS.indexOf(id) <= 0;
+  $('[data-next-label]').textContent = id === 'review' ? 'Finish preview' : 'Continue';
+  renderSteppers();
+  closeStepList();
+  if (focus) {
+    scrollToForm();
+    const h = $('.step-title', sections[id]);
+    if (h) h.focus({ preventScroll: true });
+  }
+  $('[data-announce]').textContent = done ? 'The new journey is ready.' : `Step ${STEPS.indexOf(id) + 1} of ${STEPS.length}: ${META[id].title}`;
+  if (!done && focus) saveDraft();
+}
+
+function next() {
+  if (!validate(step)) return;
+  const i = STEPS.indexOf(step);
+  if (i === STEPS.length - 1) return finish();
+  showStep(STEPS[i + 1]);
+}
+function back() {
+  const i = STEPS.indexOf(step);
+  if (i > 0) showStep(STEPS[i - 1]);
+}
+
+function finish() {
+  clearDraft();
+  showStep('done');
+  burst();
+}
+
+function restart() {
+  form.reset();
+  clearDraft();
+  savedEl.textContent = '';
+  reached = new Set(['about']);
+  $$('.field', form).forEach((f) => setFieldError(f, ''));
+  syncChecked();
+  syncFloats();
+  showStep('about');
+}
+
+/* a short burst of logo-coloured confetti (blue design only) */
+function burst() {
+  const box = $('.confetti');
+  if (!box || reduceMotion) return;
+  const colours = ['#1362A6', '#237FC2', '#479DD6', '#0A2C4E', '#A6BFC3'];
+  box.innerHTML = Array.from({ length: 34 }, (_, k) => {
+    const a = (Math.PI * 2 * k) / 34 + Math.random() * 0.4;
+    const d = 110 + Math.random() * 150;
+    return `<i style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d - 40)}px;--r:${Math.round(Math.random() * 540 - 270)}deg;background:${colours[k % 5]};animation-delay:${(Math.random() * 0.12).toFixed(2)}s"></i>`;
+  }).join('');
+}
+
+/* ── draft: only when asked for, on this device, for 7 days (as in V5) ── */
+const draftFields = () => $$('input[name], select[name]', form).filter((el) => el.type !== 'checkbox');
+function saveDraft() {
+  if (!remember.checked) return;
+  try {
+    const data = draftFields().map((el) => ({ name: el.name, value: el.value, radio: el.type === 'radio', checked: el.checked }));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ data, step: STEPS.includes(step) ? step : 'about', reached: [...reached], expiry: Date.now() + 7 * 86400000 }));
+    savedEl.textContent = 'Draft saved on this device';
+  } catch (e) { savedEl.textContent = 'Draft storage unavailable'; }
+}
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  remember.checked = false;
+  savedEl.textContent = 'Draft deleted';
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (d && d.expiry > Date.now()) {
+      draftFields().forEach((el) => {
+        const v = d.data.find((x) => x.name === el.name && (!x.radio || x.value === el.value));
+        if (v) { if (v.radio) el.checked = v.checked; else el.value = v.value; }
+      });
+      step = STEPS.includes(d.step) ? d.step : 'about';
+      reached = new Set(d.reached || [step]);
+      remember.checked = true;
+      savedEl.textContent = 'Saved draft restored';
+      return true;
+    }
+    if (d) localStorage.removeItem(DRAFT_KEY);
+  } catch (e) {}
+  return false;
+}
+const saveSoon = debounce(saveDraft, 300);
+
+/* ── events ──────────────────────────────────────────────────────────── */
+remember.addEventListener('change', () => { remember.checked ? saveDraft() : clearDraft(); });
+$('#clearDraft').addEventListener('click', clearDraft);
+
+form.addEventListener('change', (e) => {
+  const ff = e.target.closest('.field.float'); if (ff) syncFloat(ff);
+  syncChecked();
+  applyConditions();
+  const field = e.target.closest('.field');
+  if (field && field.classList.contains('is-invalid')) setFieldError(field, checkField(field));
+  refreshNotice();
+  saveSoon();
+});
+form.addEventListener('input', (e) => {
+  const ff = e.target.closest('.field.float'); if (ff) syncFloat(ff);
+  const field = e.target.closest('.field');
+  if (field && field.classList.contains('is-invalid') && !checkField(field)) setFieldError(field, '');
+  refreshNotice();
+  saveSoon();
+});
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-goto]');
+  if (go && !go.disabled) { e.preventDefault(); showStep(go.dataset.goto); return; }
+  if (e.target.closest('[data-restart]')) restart();
+});
+btnNext.addEventListener('click', next);
+btnBack.addEventListener('click', back);
+/* Enter in a text field moves on instead of submitting a half-filled form */
+form.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  if (e.target.matches('input:not([type="checkbox"]):not([type="radio"])')) { e.preventDefault(); next(); }
+});
+form.addEventListener('submit', (e) => e.preventDefault());
+
+/* ── demo hooks for screenshots: ?fill=1&step=<about|arrival|review|done>&status=<value>&product=<value> ── */
+function demoFill() {
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const radio = (name, v) => { const r = $$(`[name="${name}"]`, form).find((x) => x.value === v); if (r) r.checked = true; };
+  const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoDay(d); };
+  if (params.get('product')) radio('bmo_service_radio', params.get('product'));
+  set('f-first', 'Aarav'); set('f-last', 'Sharma'); set('f-email', 'aarav.sharma@example.com'); set('f-phone', '+91 98765 43210');
+  set('f-country', 'India'); set('f-status', params.get('status') || 'Student');
+  radio('is_14_or_older', 'Yes'); radio('applying_for_self', 'Yes');
+  set('f-arrival', inDays(120)); set('f-province', 'Ontario'); set('f-city', 'Toronto');
+  set('f-school', 'University of Toronto'); radio('has_admission_letter', 'Yes'); set('f-employer', 'Shopify');
+  radio('has_valid_passport', 'Yes'); radio('existing_bmo_relationship', 'No'); radio('initial_funds', 'Yes');
+}
+
+/* ── boot ────────────────────────────────────────────────────────────── */
+const restored = !params.has('step') && restoreDraft();
+if (params.get('fill')) demoFill();
+applyConditions();
+syncChecked();
+syncFloats();
+addEventListener('resize', debounce(fitLabels, 120));
+if (document.fonts) document.fonts.ready.then(fitLabels);
+let start = restored ? step : 'about';
+const asked = params.get('step');
+if (asked && (STEPS.includes(asked) || asked === 'done')) {
+  start = asked;
+  (asked === 'done' ? STEPS : STEPS.slice(0, STEPS.indexOf(asked) + 1)).forEach((s) => reached.add(s));
+}
+showStep(start, { focus: false });
+if (start === 'done') burst();
+})();
+</script>
+</body>
+</html>
