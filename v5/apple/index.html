@@ -6,15 +6,16 @@
 <title>Your Canada journey starts here · Pre-arrival application</title>
 <meta name="description" content="A simple, customer-first experience for starting your Canadian banking journey with Aether Connect and BMO.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="assets/aelixar-logo_mark.svg">
+<link rel="icon" type="image/svg+xml" href="assets/aether-connect-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <!--
-  AELIXAR · PRE-ARRIVAL APPLICATION · v5 PROTOTYPE (UMM, 17 Dec 2026)
+  AETHER CONNECT + BMO · PRE-ARRIVAL REQUEST · v5 PROTOTYPE (UMM, 17 Dec 2026)
   Content: the client's "Aether_Connect_BMO_Onboarding_V5.html", word for word, in this design.
   It is a 3-step request (about you, arrival, review) with no ID numbers or uploads, so it no
   longer matches the live partner form's fields. Field names and dev notes: HANDOFF.md.
+  Logos: the official Aether Connect and BMO SVGs (Aether Connect brand assets), margins trimmed.
 -->
 <style>
 :root{
@@ -395,6 +396,13 @@ dialog[open]{animation:dlgIn .3s var(--ease) both}
 .nav-q{font-size:14px;color:var(--ink-3)}
 @media (max-width:767px){.nav-q{display:none}}
 a.nav-link{text-decoration:none}
+/* Aether Connect | BMO in colour on the white bar */
+.brand-logos{gap:12px;text-decoration:none}
+.brand.brand-logos img{display:block;width:auto;flex:none}
+.brand.brand-logos .logo-ac{height:30px}
+.brand.brand-logos .logo-bmo{height:24px}
+.brand-sep{flex:none;width:1px;height:24px;background:var(--line)}
+@media (max-width:479px){.brand-logos{gap:10px}.brand.brand-logos .logo-ac{height:28px}.brand.brand-logos .logo-bmo{height:22px}}
 .proto-opts{display:inline-flex;align-items:center;gap:4px}
 .proto-opts a{padding:2px 10px;border-radius:99px;color:var(--action);text-decoration:none}
 .proto-opts a:hover{background:#fff}
@@ -484,10 +492,11 @@ html[data-at="done"] .mprog{display:none}
 
 <header class="nav">
   <div class="nav-in">
-    <div class="brand">
-      <img src="assets/aelixar-logo_mark.svg" alt="Aelixar" width="27" height="23">
-      <p class="brand-txt"><b>Pre-arrival application</b><span>via Aether Connect Digital</span></p>
-    </div>
+    <a class="brand brand-logos" href="https://aetherconnect.ai/" aria-label="Aether Connect home">
+      <img class="logo-ac" src="assets/aether-connect-logo.svg" alt="Aether Connect" width="78" height="30">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="logo-bmo" src="assets/bmo-logo.svg" alt="BMO" width="67" height="24">
+    </a>
     <div class="nav-right">
       <span class="nav-q">Questions? We're here to help.</span>
       <a class="nav-link" href="mailto:care@aetherconnect.ai">Get support</a>

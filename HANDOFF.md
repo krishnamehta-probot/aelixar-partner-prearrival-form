@@ -1,8 +1,9 @@
 # Partner pre-arrival form: redesign hand-off
 
 **Live page:** `https://partner.aelixar.com/08YNVEKGR3` (Laravel + Bootstrap 5, partner "Aether Connect Digital")
-**Latest prototype (v5):** two options with the client's V5 content: `v5/blue/` and `v5/apple/` (the root `index.html` is the blue one). Section 0 below.
-**Earlier versions (v2–v4):** the live partner form's content and fields, in `v2/`, `v3/`, `v4/`. Sections 1–6 below.
+**Two different forms live here:**
+- **The partner pre-arrival form** (the live partner.aelixar.com form, redesigned): `v2/` (Apple style), `v3/`, `v4/` (blue, latest). The root `index.html` shows v4. Sections 1–6 below.
+- **The Aether Connect + BMO request form** (the client's V5 content), v5: `v5/blue/` and `v5/apple/`. Section 0 below.
 Every prototype runs locally and sends nothing. **Before/after images:** `preview/` (v2).
 
 ---
@@ -52,7 +53,7 @@ V5's rules and messages are kept: the under-14 / not-for-yourself stop, "Student
 Not in v5: `pan_number`, every file upload, `already_in_canada`, `landed_arrival_date`, `has_visa_document`, `can_remit_500`, `branch_name`, `partner_referral_code`, the plan and journey choice and the telecom journeys.
 
 **Where v5 differs from the V5 file (for the client to confirm):**
-- The top bar keeps the Aelixar mark and "Pre-arrival application / via Aether Connect Digital". V5 shows the Aether Connect and BMO logos instead.
+- The top bar shows the Aether Connect and BMO logos, as V5 does: the official SVGs from the Aether Connect brand assets, margins trimmed. They are white on the blue option and in colour on the Apple option, and the favicon is the Aether Connect symbol. (The user OK'd using them on 17 Dec 2026.)
 - Required questions are not starred; optional ones say "(optional)", where V5 uses red asterisks.
 - The step names in the tracker ("About you", "Your arrival", "Review") are ours; V5 shows only "STEP 01 OF 03". The count reads "Step 1 of 3", and the tag "Canada newcomer services" is in normal case.
 - V5's three floating tags ("Plans for your arrival", "Banking guidance", "Made for newcomers") are hidden in V5 itself, so they are left out.

@@ -30,10 +30,11 @@ SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 </svg>"""
 
 HEAD_COMMENT = """<!--
-  AELIXAR · PRE-ARRIVAL APPLICATION · v5 PROTOTYPE (UMM, 17 Dec 2026)
+  AETHER CONNECT + BMO · PRE-ARRIVAL REQUEST · v5 PROTOTYPE (UMM, 17 Dec 2026)
   Content: the client's "Aether_Connect_BMO_Onboarding_V5.html", word for word, in this design.
   It is a 3-step request (about you, arrival, review) with no ID numbers or uploads, so it no
   longer matches the live partner form's fields. Field names and dev notes: HANDOFF.md.
+  Logos: the official Aether Connect and BMO SVGs (Aether Connect brand assets), margins trimmed.
 -->"""
 
 HERO_TEXT = """    <p class="hero-eyebrow"><i class="dot" aria-hidden="true"></i>A smoother start in Canada</p>
@@ -64,6 +65,13 @@ def proto(current, blue_href, apple_href):
 BLUE_CSS_ADD = """
 /* ═════ v5 additions: V5 content in the glass-card-on-colour design ═════ */
 a.nav-help{text-decoration:none}
+/* Aether Connect | BMO, white on the colour (sizes follow V5: BMO about 0.8 of the Aether Connect height) */
+.brand-logos{gap:14px;text-decoration:none}
+.brand-logos img{display:block;width:auto;flex:none}
+.logo-ac{height:38px}
+.logo-bmo{height:31px}
+.brand-sep{flex:none;width:1px;height:30px;background:rgba(255,255,255,.32)}
+@media (max-width:479px){.brand-logos{gap:11px}.logo-ac{height:30px}.logo-bmo{height:24px}.brand-sep{height:24px}}
 .nav-right{display:flex;align-items:center;gap:16px;flex:none}
 .nav-q{font-size:13.5px;font-weight:500;color:rgba(255,255,255,.8)}
 @media (max-width:767px){.nav-q{display:none}}
@@ -159,7 +167,7 @@ def build_blue(blue_href, apple_href, assets):
 <title>Your Canada journey starts here · Pre-arrival application</title>
 <meta name="description" content="A simple, customer-first experience for starting your Canadian banking journey with Aether Connect and BMO.">
 <meta name="theme-color" content="#0A2C4E">
-<link rel="icon" type="image/svg+xml" href="{assets}aelixar-logo_mark.svg">
+<link rel="icon" type="image/svg+xml" href="{assets}aether-connect-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
@@ -178,10 +186,11 @@ def build_blue(blue_href, apple_href, assets):
 
 <header class="nav">
   <div class="nav-in">
-    <div class="brand">
-      <span class="brand-ico"><img src="{assets}aelixar-logo_mark.svg" alt="Aelixar" width="26" height="22"></span>
-      <p class="brand-txt"><b>Pre-arrival application</b><span>via Aether Connect Digital</span></p>
-    </div>
+    <a class="brand brand-logos" href="https://aetherconnect.ai/" aria-label="Aether Connect home">
+      <img class="logo-ac" src="{assets}aether-connect-logo-white.svg" alt="Aether Connect" width="98" height="38">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="logo-bmo" src="{assets}bmo-logo-white.svg" alt="BMO" width="87" height="31">
+    </a>
     <div class="nav-right">
       <span class="nav-q">Questions? We're here to help.</span>
       <a class="nav-help" href="mailto:care@aetherconnect.ai" aria-label="Get support"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg>Get support</a>
@@ -225,6 +234,13 @@ APPLE_CSS_ADD = """
 .nav-q{font-size:14px;color:var(--ink-3)}
 @media (max-width:767px){.nav-q{display:none}}
 a.nav-link{text-decoration:none}
+/* Aether Connect | BMO in colour on the white bar */
+.brand-logos{gap:12px;text-decoration:none}
+.brand.brand-logos img{display:block;width:auto;flex:none}
+.brand.brand-logos .logo-ac{height:30px}
+.brand.brand-logos .logo-bmo{height:24px}
+.brand-sep{flex:none;width:1px;height:24px;background:var(--line)}
+@media (max-width:479px){.brand-logos{gap:10px}.brand.brand-logos .logo-ac{height:28px}.brand.brand-logos .logo-bmo{height:22px}}
 .proto-opts{display:inline-flex;align-items:center;gap:4px}
 .proto-opts a{padding:2px 10px;border-radius:99px;color:var(--action);text-decoration:none}
 .proto-opts a:hover{background:#fff}
@@ -304,7 +320,7 @@ def build_apple(blue_href, apple_href, assets):
 <title>Your Canada journey starts here · Pre-arrival application</title>
 <meta name="description" content="A simple, customer-first experience for starting your Canadian banking journey with Aether Connect and BMO.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="{assets}aelixar-logo_mark.svg">
+<link rel="icon" type="image/svg+xml" href="{assets}aether-connect-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
@@ -321,10 +337,11 @@ def build_apple(blue_href, apple_href, assets):
 
 <header class="nav">
   <div class="nav-in">
-    <div class="brand">
-      <img src="{assets}aelixar-logo_mark.svg" alt="Aelixar" width="27" height="23">
-      <p class="brand-txt"><b>Pre-arrival application</b><span>via Aether Connect Digital</span></p>
-    </div>
+    <a class="brand brand-logos" href="https://aetherconnect.ai/" aria-label="Aether Connect home">
+      <img class="logo-ac" src="{assets}aether-connect-logo.svg" alt="Aether Connect" width="78" height="30">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="logo-bmo" src="{assets}bmo-logo.svg" alt="BMO" width="67" height="24">
+    </a>
     <div class="nav-right">
       <span class="nav-q">Questions? We're here to help.</span>
       <a class="nav-link" href="mailto:care@aetherconnect.ai">Get support</a>
@@ -385,5 +402,6 @@ def write(rel, html, asset_src=True):
 write("v5/blue/index.html", build_blue("./", "../apple/", "assets/"))
 write("v5/apple/index.html", build_apple("../blue/", "./", "assets/"))
 write("v5/index.html", '<!doctype html><meta charset="utf-8"><title>v5</title><meta http-equiv="refresh" content="0; url=blue/"><a href="blue/">Option 1 · Blue</a> · <a href="apple/">Option 2 · Apple style</a>\n', asset_src=False)
-# the root link shows the latest blue option
-write("index.html", build_blue("./", "v5/apple/", "assets/"), asset_src=False)
+# The root link shows the partner form (v4), a different form; v5 lives under /v5/ only.
+shutil.copy(ROOT / "v4" / "index.html", ROOT / "index.html")
+print("root index.html = v4 (partner form)")
